@@ -8,6 +8,12 @@
 <meta property="og:title" content="Nitido Vision">
 <meta property="og:description" content="Video, visual e AI per locali, serate e brand. Milano.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://nitidovision.com/">
+<meta property="og:site_name" content="Nitido Vision">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://nitidovision.com/assets/menu/video-ai.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nitidovision.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201327%201328%22%3E%3Crect%20width%3D%221327%22%20height%3D%221328%22%20fill%3D%22%230A0A0A%22/%3E%3Cpath%20d%3D%22M84.5%20953V373.5A289.5%20289.5%200%200%201%20663.5%20373.5V953.5A289.5%20289.5%200%200%200%201242.5%20953.5V374%22%20fill%3D%22none%22%20stroke%3D%22%23FFD21F%22%20stroke-width%3D%22169%22/%3E%3C/svg%3E">
 <title>Nitido Vision</title>
 <link rel="preload" as="image" href="assets/logos/terrazza21.png">
@@ -23,7 +29,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--acc:#FFD21F;--dock:96px}
 *,*::before,*::after{box-sizing:border-box}
@@ -697,7 +705,7 @@ body[data-view="home"]::-webkit-scrollbar,html::-webkit-scrollbar{display:none}
                 <p class="cs-p">Quasi un terzo delle visualizzazioni arriva da Stati Uniti, Germania e Regno Unito: i mercati con il CPM più alto.</p>
               </div>
             </div>
-            <a class="glass pill press cs-go" href="https://youtu.be/mYTeaxgX_sE" target="_blank" rel="noopener">guarda il video <span aria-hidden="true">→</span></a>
+            <a class="glass pill press cs-go" href="https://youtu.be/mYTeaxgX_sE" target="_blank" rel="noopener noreferrer">guarda il video <span aria-hidden="true">→</span></a>
           </div>
         </div>
 
@@ -723,7 +731,7 @@ body[data-view="home"]::-webkit-scrollbar,html::-webkit-scrollbar{display:none}
                 <div class="cs-chips"><span class="glass cs-chip">spagna <b>4,8%</b></span><span class="glass cs-chip">marocco <b>4,7%</b></span><span class="glass cs-chip">regno unito <b>3%</b></span><span class="glass cs-chip">francia <b>2,2%</b></span></div>
               </div>
             </div>
-            <a class="glass pill press cs-go" href="https://youtu.be/r9SepzPsJhk" target="_blank" rel="noopener">guarda un documentario doppiato <span aria-hidden="true">→</span></a>
+            <a class="glass pill press cs-go" href="https://youtu.be/r9SepzPsJhk" target="_blank" rel="noopener noreferrer">guarda un documentario doppiato <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -859,7 +867,7 @@ body[data-view="home"]::-webkit-scrollbar,html::-webkit-scrollbar{display:none}
       <div class="ct-k">contattaci</div>
       <h2 class="ct-h">Raccontaci la tua idea</h2>
       <p>Il modo più veloce è un messaggio: rispondiamo noi direttamente, senza moduli.</p>
-      <a class="ct-wa press" href="https://wa.me/393703374793" target="_blank" rel="noopener">Apri WhatsApp</a>
+      <a class="ct-wa press" href="https://wa.me/393703374793" target="_blank" rel="noopener noreferrer">Apri WhatsApp</a>
       <div class="ct-num">+39 370 337 4793</div>
     </div>
   </div>
@@ -916,7 +924,7 @@ body[data-view="home"]::-webkit-scrollbar,html::-webkit-scrollbar{display:none}
     document.documentElement.classList.toggle('snap', v === 'ai');
     window.scrollTo(0, 0); applySub(v); syncPlay(); paintReel();
   }
-  var wipe = $('#wipe'), bars = $$('.vglass', wipe), busy = false;
+  var busy = false;
   function go(v){
     var cur = current && $('#v-' + current);
     if (reduce || !cur){ show(v); return; }
@@ -947,10 +955,14 @@ body[data-view="home"]::-webkit-scrollbar,html::-webkit-scrollbar{display:none}
   (function(){
     var mqs = $$('.hsplit .marq'); if (!mqs.length) return;
     mqs.forEach(function(m){ m.style.animation = 'none'; m.style.willChange = 'transform'; });
-    var DUR = 11000 * COPIES, t0 = performance.now(), half = 0;
+    var DUR = 11000 * COPIES, t0 = performance.now(), hws = [];
+    /* larghezze misurate una volta sola (e quando cambia la finestra), non a ogni fotogramma */
+    function measure(){ hws = mqs.map(function(mq){ return mq.scrollWidth / 2; }); }
+    measure(); addEventListener('resize', measure); addEventListener('load', measure);
     function loop(t){
-      mqs.forEach(function(mq, i){
-        var hw = mq.scrollWidth / 2, x = ((t - t0) % DUR) / DUR * hw;
+      /* fuori dalla home la striscia non si vede: niente lavoro inutile (batteria) */
+      if (current === 'home' || current === null) mqs.forEach(function(mq, i){
+        var hw = hws[i], x = ((t - t0) % DUR) / DUR * hw;
         /* la seconda striscia scorre al contrario */
         mq.style.transform = 'translate3d(' + (i ? x - hw : -x) + 'px,0,0)';
       });
@@ -1103,7 +1115,8 @@ body[data-view="home"]::-webkit-scrollbar,html::-webkit-scrollbar{display:none}
     'Filtra per categoria':'Filter by category','Lingua del video':'Video language',"Lingua dell'audio":'Audio language','Spazio video, lavori in corso':'Video space, work in progress',
     'Rentallo, lavori in corso':'Rentallo, work in progress','MC Holiday, lavori in corso':'MC Holiday, work in progress','Logo Disco Amore':'Disco Amore logo','Logo Rentallo':'Rentallo logo','Logo MC Holiday':'MC Holiday logo',
     'Contattaci':'Contact us','Video making e doppiaggi':'Video making and dubbing','Navigazione':'Navigation','Progetto':'Project',
-    'Brand con cui abbiamo lavorato: Terrazza 21, Hollywood, Twiga, Loolapaloosa, Rentallo, Fast Life':'Brands we have worked with: Terrazza 21, Hollywood, Twiga, Loolapaloosa, Rentallo, Fast Life',
+    'Brand con cui abbiamo lavorato: Terrazza 21, Hollywood, Twiga, Loolapaloosa, Rentallo, Fast Life, MV18, Black Sheep, MC Holiday, Vitti, Privilege, Chiave':'Brands we have worked with: Terrazza 21, Hollywood, Twiga, Loolapaloosa, Rentallo, Fast Life, MV18, Black Sheep, MC Holiday, Vitti, Privilege, Chiave',
+    'Doppiaggi':'Dubbing','Appartamenti':'Apartments','sezioni':'sections',
     'terrazza duomo, evento':'terrazza duomo, event'
   };
   var tnodes = [], anodes = [];
@@ -1225,7 +1238,7 @@ body[data-view="home"]::-webkit-scrollbar,html::-webkit-scrollbar{display:none}
   }
   
   $('#vclose').addEventListener('click', closeViewer);
-  $('#vplay').addEventListener('click', function(){ if (pv.paused) pv.play(); else pv.pause(); });
+  $('#vplay').addEventListener('click', function(){ if (pv.paused){ var p = pv.play(); if (p && p.catch) p.catch(function(){}); } else pv.pause(); });
   $('#vmute').addEventListener('click', function(){ pv.muted = !pv.muted; vWantMute = pv.muted; paintMute(); });
   pv.addEventListener('play', paintPlay); pv.addEventListener('pause', paintPlay);
   pv.addEventListener('timeupdate', function(){ if (pv.duration) $('#vbar').style.width = (pv.currentTime / pv.duration * 100).toFixed(1) + '%'; });
