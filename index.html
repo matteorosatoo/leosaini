@@ -599,6 +599,17 @@ body[data-view="home"]::-webkit-scrollbar,html::-webkit-scrollbar{display:none}
 .br-st b{display:block;margin-top:10px;font-weight:800;font-size:17px;letter-spacing:-.02em}
 .br-st span{display:block;margin-top:3px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.72)}
 .br-st .dx-n{color:#111;background:#FFD21F;border-color:#FFD21F;box-shadow:0 0 0 6px #0A0A0A}
+.br-big{display:none}
+@media (max-width:1099px){
+.br-steps{gap:0;align-items:center;text-align:center;margin:18px 0 34px}
+.br-st{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center}
+.br-st .dx-n{display:none}
+.br-big{display:block;font-weight:900;font-size:84px;line-height:.9;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px #FFD21F}
+.br-card{position:relative;width:100%;box-sizing:border-box;margin-top:-18px;border-radius:22px;padding:30px 18px 16px;background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.04) 62%);border:1px solid rgba(255,255,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 16px 36px rgba(0,0,0,.5)}
+.br-card b{margin-top:0;font-size:18px}
+.br-st:not(:last-child)::after{content:'';display:block;width:2px;height:38px;background:repeating-linear-gradient(#FFD21F 0 8px,transparent 8px 16px);background-size:2px 16px;animation:brflow 1.6s linear infinite}
+}
+@keyframes brflow{to{background-position:0 16px}}
 .ill2 .br-draw{stroke-dasharray:400;animation:brdraw 6s cubic-bezier(.2,.8,.2,1) infinite both}
 .ill2 .br-pop{transform-box:fill-box;transform-origin:center;animation:brpop 6s cubic-bezier(.2,.8,.2,1) infinite both}
 .ill2 .br-bob{transform-box:fill-box;transform-origin:center;animation:brbob 2.4s ease-in-out infinite alternate both}
@@ -880,11 +891,11 @@ body[data-view="home"]::-webkit-scrollbar,html::-webkit-scrollbar{display:none}
       <div class="dx-k">il processo</div>
       <h3 class="dx-h">dall'idea al sito online</h3>
       <div class="br-steps">
-<div class="br-st"><div class="dx-n">1</div><b>ascolto</b><span>Chi sei, cosa offri, a chi parli.</span></div>
-<div class="br-st"><div class="dx-n">2</div><b>nome</b><span>Un nome che si ricorda.</span></div>
-<div class="br-st"><div class="dx-n">3</div><b>identità visiva</b><span>Logo, colori, caratteri, tono.</span></div>
-<div class="br-st"><div class="dx-n">4</div><b>animazione</b><span>Il marchio prende vita in video.</span></div>
-<div class="br-st"><div class="dx-n">5</div><b>sito online</b><span>Su misura, costruito sul tuo marchio.</span></div>
+<div class="br-st"><div class="br-big" aria-hidden="true">01</div><div class="dx-n">1</div><div class="br-card"><b>ascolto</b><span>Chi sei, cosa offri, a chi parli.</span></div></div>
+<div class="br-st"><div class="br-big" aria-hidden="true">02</div><div class="dx-n">2</div><div class="br-card"><b>nome</b><span>Un nome che si ricorda.</span></div></div>
+<div class="br-st"><div class="br-big" aria-hidden="true">03</div><div class="dx-n">3</div><div class="br-card"><b>identità visiva</b><span>Logo, colori, caratteri, tono.</span></div></div>
+<div class="br-st"><div class="br-big" aria-hidden="true">04</div><div class="dx-n">4</div><div class="br-card"><b>animazione</b><span>Il marchio prende vita in video.</span></div></div>
+<div class="br-st"><div class="br-big" aria-hidden="true">05</div><div class="dx-n">5</div><div class="br-card"><b>sito online</b><span>Su misura, costruito sul tuo marchio.</span></div></div>
       </div>
 
       <section class="glass cs-cta" id="s-sito">
