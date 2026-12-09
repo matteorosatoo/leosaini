@@ -614,7 +614,7 @@ body[data-view="home"]::-webkit-scrollbar,html::-webkit-scrollbar{display:none}
   .br-st{position:relative}
   .br-st b{font-size:19px}.br-st span{font-size:15px}
 }
-.mh4{order:6}.hsplit .mcb{order:7}
+.hsplit .hmq3{order:6}.mh4{order:7}.hsplit .mcb{order:8}@media (min-width:1100px){.hsplit .hmq3{display:none}}
 .mh4 img{object-position:80% 50%}.br-photo img{object-position:78% 50%}
 @media (min-width:1100px){.home.hsplit{grid-template-columns:repeat(4,minmax(0,1fr))}.mh4{grid-column:4}.mhalf .mt,.mh2 .mt{left:28px;right:28px;bottom:30px;font-size:clamp(32px,2.5vw,48px)}}
 </style>
@@ -638,6 +638,7 @@ body[data-view="home"]::-webkit-scrollbar,html::-webkit-scrollbar{display:none}
     <a class="mhalf mh2" href="#making"><img src="assets/menu/doppiaggi.jpg" alt="" draggable="false"><span class="mt">doppiaggi</span></a>
     <div class="mq hmq hmq2" aria-hidden="true"><div class="mqmask"><div class="marq" id="marq2"></div></div></div>
     <a class="mhalf mh3" href="#appartamenti"><img src="assets/menu/appartamenti.jpg" alt="" draggable="false"><span class="mt">appartamenti</span></a>
+    <div class="mq hmq hmq3" aria-hidden="true"><div class="mqmask"><div class="marq" id="marq3"></div></div></div>
     <a class="mhalf mh4" href="#branding"><img src="assets/menu/branding.jpg" alt="" draggable="false"><span class="mt">branding e sito</span></a>
     <div class="lp hlang" role="group" aria-label="lingua / language" data-lp>
       <button type="button" class="glass pill press pill-on" data-l="it" aria-pressed="true" aria-label="italiano">ita</button>
@@ -1000,7 +1001,7 @@ body[data-view="home"]::-webkit-scrollbar,html::-webkit-scrollbar{display:none}
   /* ogni metà della striscia deve essere più larga dello schermo (su PC una sola serie di loghi non basta) */
   var COPIES = Math.max(1, Math.ceil(Math.max(innerWidth, screen.width || 0) / 900));
   for (var rep = 0; rep < 2 * COPIES; rep++) LOGOS.forEach(function(l){ mh += '<img class="lg" src="assets/logos/' + l[0] + '.' + l[2] + '" alt="" style="height:' + l[3] + 'px;width:' + Math.round(l[3] * l[4]) + 'px;flex:none">'; });
-  $('#marq').innerHTML = mh; $('#marq2').innerHTML = mh;
+  $('#marq').innerHTML = mh; $('#marq2').innerHTML = mh; $('#marq3').innerHTML = mh;
   /* scorrimento guidato da JS: parte subito anche su iPhone, senza aspettare che il browser avvii l'animazione CSS */
   (function(){
     var mqs = $$('.hsplit .marq'); if (!mqs.length) return;
