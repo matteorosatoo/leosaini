@@ -1,13 +1,13 @@
 /* contattaci: sempre in basso al centro. prende un tono dal colore che ha sotto */
-{
-const e = document.querySelector('.contatti'); let ult = '', att = 0;
+document.querySelectorAll('.contatti').forEach(e => { // contattaci e la lingua, ognuno col suo tono
+let ult = '', att = 0;
 const num = c => (c.match(/[\d.]+/g) || []).map(Number);
-/* sopra un video: si guarda un pezzetto del fotogramma; chiaro = scritta scura, scuro = scritta chiara */
+/* sopra un video: si guarda un pezzetto del fotogramma, senza uscire dal bordo; chiaro = scritta scura, scuro = scritta chiara */
 const pic = document.createElement('canvas'), px = pic.getContext('2d', { willReadFrequently: true }); pic.width = 8; pic.height = 2;
 function luce(o, x, y) {
   try {
     const r = o.getBoundingClientRect(), w = o.videoWidth || o.width, h = o.videoHeight || o.height, k = Math.max(r.width / w, r.height / h);
-    px.drawImage(o, w / 2 + (x - r.left - r.width / 2 - 60) / k, h / 2 + (y - r.top - r.height / 2 - 12) / k, 120 / k, 24 / k, 0, 0, 8, 2);
+    px.drawImage(o, w / 2 + (Math.max(r.left + 60, Math.min(r.right - 60, x)) - r.left - r.width / 2 - 60) / k, h / 2 + (y - r.top - r.height / 2 - 12) / k, 120 / k, 24 / k, 0, 0, 8, 2);
     const d = px.getImageData(0, 0, 8, 2).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2];
     return s / 16 > 165 ? [245, 243, 238] : null;
   } catch { return null; }
@@ -37,7 +37,7 @@ function punto(x, y) {
 const rgb = c => c ? `rgb(${c.slice(0, 3).join()})` : 'transparent', uguali = (a, b) => rgb(a.c) === rgb(b.c);
 function tonoTel() {
   att = 0; const q = e.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2; let su = punto(x, q.top + 3), giu = punto(x, q.bottom - 3), m = punto(x, y);
-  if (m.c && document.body.classList.contains('prod')) { const a = punto(x - 48, y), b = punto(x + 48, y); if (!a.c && !b.c) m = su = giu = a; } // la fessura tra due video vicini
+  if (m.c && document.body.classList.contains('prod')) { const a = punto(x - 48, y), b = punto(Math.min(x + 48, innerWidth - 2), y); if (!a.c && !b.c) m = su = giu = a; } // la fessura tra due video vicini
   /* dove cambia il colore: il bordo di uno dei due che cade dentro al tasto */
   const taglio = (a, b) => { for (const p of [a, b]) { const r = p.o.getBoundingClientRect(), g = p.gonfio || 0; for (const v of [r.top - g, r.bottom + g]) if (v > q.top && v < q.bottom) return Math.round(v - q.top - 3); } return 0; };
   const pezzi = [], a = uguali(su, m) ? 0 : taglio(m, su), b = uguali(giu, m) ? 60 : taglio(m, giu) || 60; if (a) pezzi.push(`${rgb(su.c)} ${a}px`); pezzi.push(`${rgb(m.c)} ${a}px ${b}px`); if (b < 60) pezzi.push(`${rgb(giu.c)} ${b}px`);
@@ -57,4 +57,4 @@ function tono() {
 }
 const chiedi = () => { if (!att) att = requestAnimationFrame(tono); };
 addEventListener('scroll', chiedi, { passive: true }); addEventListener('resize', chiedi); setInterval(() => { if (!document.hidden) chiedi(); }, 400); chiedi();
-}
+});

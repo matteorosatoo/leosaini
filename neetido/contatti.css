@@ -1,0 +1,45 @@
+/* la striscia dei clienti, la lingua e "contattaci" aperto (chi siamo). uguale in tutte le pagine; le regole del telefono sono in fondo */
+
+/* prima schermata: i loghi scorrono in basso, sul video. --l = la misura: meta' striscia e' sempre piu' larga dello schermo */
+.clienti{--l:max(1px,.062vw);position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));overflow:hidden;pointer-events:none}
+.clienti ul{display:flex;align-items:center;width:max-content;margin:0;padding:0;list-style:none;animation:scorri 70s linear infinite}
+.clienti li{flex:none;padding-right:calc(var(--l)*66)}
+.clienti img{display:block;width:auto;height:calc(var(--l)*var(--h));opacity:.92;filter:drop-shadow(0 0 5px rgba(20,20,20,.35))}
+.giu .clienti ul{animation-play-state:paused}
+@keyframes scorri{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.clienti ul{animation:none}}
+
+/* la lingua: come contattaci, nell'angolo */
+.contatti.lingua{left:auto;right:0;transform:none;padding:0 var(--g)}
+
+/* contattaci aperto: un foglio intero */
+.chi{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:auto;overscroll-behavior:contain;background:var(--carta);color:var(--nero);scrollbar-width:none}
+.chi::backdrop{background:var(--carta)}
+.chi h2,.chi h3,.chi p,.chi figure{margin:0}
+.chi .foglio{position:relative;min-height:100%;display:grid;grid-template-columns:7fr 5fr;column-gap:calc(var(--u)*.6);align-items:end;padding:max(96px,12svh) var(--g) 58px}
+.chi .chiudi{position:fixed;z-index:2;right:var(--g);top:10px}
+.chi h2{font:900 min(8.6vw,17svh)/.86 Inchiostro,Arial,sans-serif;letter-spacing:-.055em;word-spacing:.08em;margin-left:-.04em;white-space:nowrap}
+.chi .vie{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;margin-top:6svh}
+.chi .vie .tasto{font:900 clamp(26px,2.5vw,46px)/1 Testo,Arial,sans-serif;letter-spacing:-.04em;padding:.62em 1.15em .74em;background:var(--nero);color:var(--carta)}
+.chi .vie p{font:400 clamp(23px,1.9vw,36px)/1.25 Libro,Georgia,serif}
+.chi .vie p a{display:inline-block;text-decoration:none}.chi .vie p a:hover{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.14em}
+.chi .noi h3{font:900 min(3.9vw,7.2svh)/1 Testo,Arial,sans-serif;letter-spacing:-.045em}
+.chi .volti{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*.3);margin:2.4svh 0}
+.chi .volti img{display:block;width:100%;height:min(24vw,42svh);object-fit:cover;object-position:50% 45%}
+.chi figcaption{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .45em;margin-top:.5em;font:400 clamp(20px,1.55vw,30px)/1.1 Libro,Georgia,serif}
+.chi figcaption b{font:900 1.05em/1 Testo,Arial,sans-serif;letter-spacing:-.04em}
+.chi .noi>p{font:400 clamp(21px,min(1.75vw,3.3svh),38px)/1.17 Libro,Georgia,serif;text-wrap:pretty}
+
+@media (max-width:799px){
+.clienti{bottom:calc(22px + env(safe-area-inset-bottom,0px))}.clienti ul{animation-duration:55s}.clienti li{padding-right:44px}.clienti img{height:calc(var(--h)*.86px)}
+.contatti.lingua{padding:0 var(--g) 0 24px}
+.chi .foglio{grid-template-columns:1fr;align-content:start;row-gap:min(5svh,44px);padding:calc(78px + env(safe-area-inset-top,0px)) 20px calc(44px + env(safe-area-inset-bottom,0px))}
+.chi .chiudi{position:absolute;right:20px;top:calc(12px + env(safe-area-inset-top,0px))}
+.chi h2{font-size:15.6vw}
+.chi .vie{margin-top:24px;gap:10px 18px}.chi .vie .tasto{font-size:27px}.chi .vie p{font-size:min(6vw,25px)}.chi .vie p a{padding:5px 0}
+.chi .noi h3{font-size:36px}
+.chi .volti{gap:14px;margin:16px 0 20px}.chi .volti img{height:54vw}
+.chi .noi>p{font-size:clamp(21px,5.7vw,30px);line-height:1.12}
+}
+/* telefono di lato */
+@media (pointer:coarse) and (max-height:500px) and (min-width:800px),(max-width:799px) and (min-aspect-ratio:1/1){.chi h2{font-size:min(9vw,22svh)}.chi .volti img{height:46svh}}

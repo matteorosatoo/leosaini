@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://neetido.com/</loc></url><url><loc>https://neetido.com/dub</loc></url><url><loc>https://neetido.com/web</loc></url><url><loc>https://neetido.com/prod</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://neetido.com/</loc><xhtml:link rel="alternate" hreflang="it" href="https://neetido.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://neetido.com/en"/></url>
+<url><loc>https://neetido.com/en</loc><xhtml:link rel="alternate" hreflang="it" href="https://neetido.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://neetido.com/en"/></url>
+<url><loc>https://neetido.com/dub</loc><xhtml:link rel="alternate" hreflang="it" href="https://neetido.com/dub"/><xhtml:link rel="alternate" hreflang="en" href="https://neetido.com/en/dub"/></url>
+<url><loc>https://neetido.com/en/dub</loc><xhtml:link rel="alternate" hreflang="it" href="https://neetido.com/dub"/><xhtml:link rel="alternate" hreflang="en" href="https://neetido.com/en/dub"/></url>
+<url><loc>https://neetido.com/web</loc><xhtml:link rel="alternate" hreflang="it" href="https://neetido.com/web"/><xhtml:link rel="alternate" hreflang="en" href="https://neetido.com/en/web"/></url>
+<url><loc>https://neetido.com/en/web</loc><xhtml:link rel="alternate" hreflang="it" href="https://neetido.com/web"/><xhtml:link rel="alternate" hreflang="en" href="https://neetido.com/en/web"/></url>
+<url><loc>https://neetido.com/prod</loc><xhtml:link rel="alternate" hreflang="it" href="https://neetido.com/prod"/><xhtml:link rel="alternate" hreflang="en" href="https://neetido.com/en/prod"/></url>
+<url><loc>https://neetido.com/en/prod</loc><xhtml:link rel="alternate" hreflang="it" href="https://neetido.com/prod"/><xhtml:link rel="alternate" hreflang="en" href="https://neetido.com/en/prod"/></url>
 </urlset>

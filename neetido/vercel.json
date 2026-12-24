@@ -1,4 +1,6 @@
 {
+  "buildCommand": "node crea-inglese.mjs",
+  "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [

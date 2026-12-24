@@ -16,6 +16,7 @@ body.prod{--dub:#4078FF}
 .ia .fermo{background:var(--nero)}
 .prod .d{bottom:72px;gap:1.600svh}
 .d p{font:900 min(13vw,25svh)/.8 Inchiostro,Arial,sans-serif;letter-spacing:-.055em;word-spacing:.08em;margin-left:-.04em}
+html[lang=en] .d p{margin-bottom:.16em} /* in inglese ci sono lettere che scendono sotto la riga */
 .d i{font:400 min(3vw,5.400svh)/1 Libro,Georgia,serif}
 .blender .d:not(:first-of-type) p{font-size:min(19vw,33svh)}
 .blender .d:first-of-type i{text-shadow:0 0 5px var(--carta),0 0 5px var(--carta),0 0 9px var(--carta),0 0 9px var(--carta)}
