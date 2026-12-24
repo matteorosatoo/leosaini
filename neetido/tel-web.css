@@ -1,0 +1,71 @@
+/* web da telefono: solo sotto gli 800px. una colonna: titolo che riempie la larghezza, sotto si legge in serif, un filo tra una voce e l'altra */
+.web{--largo:calc(100vw - 2*var(--g));--legge:clamp(22px,6vw,34px);--alto:calc(80px + var(--sopra));--basso:calc(74px + var(--sotto))}
+.s{height:auto}
+.parti h2,.passi h2,.web .paga>h2{margin:0 0 0 -.04em;line-height:.88;white-space:normal;text-wrap:wrap}
+
+/* 1. apertura: la frase in basso, sotto il pollice, e il codice che le piove sopra */
+#frase{height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--alto) var(--g) var(--basso)}
+#binario{pointer-events:none}
+#frase .gig{position:relative;left:auto;bottom:auto;align-self:flex-start;margin-left:-.04em}
+#frase .sotto{position:relative;left:auto;right:auto;bottom:auto;display:block;margin-top:18px}
+#frase .sotto i{display:block;font-size:clamp(24px,6.9vw,42px);line-height:1.12;white-space:normal;text-wrap:balance}
+
+/* 2. l'idea: titolo e paragrafo, uno sotto l'altro */
+.idea{min-height:0;padding:calc(var(--alto) + 8px) var(--g) 34px;justify-content:flex-start}
+.idea p{position:static;width:auto;margin-top:26px;font-size:clamp(24px,6.9vw,42px);line-height:1.17}
+
+/* 3. le tre parti */
+.parti{min-height:0;padding:var(--alto) var(--g) 40px;display:block}
+.parti h2{font-size:calc(var(--largo)*.246)}
+.parti header p{max-width:9.5em;text-wrap:wrap;margin-top:20px;font-size:clamp(24px,6.9vw,42px);line-height:1.17}
+.treparti{display:block;margin-top:30px}
+.treparti div{display:block;padding:14px 0 26px}
+.treparti dt{font-size:calc(var(--largo)*.142);padding-bottom:.16em}
+.treparti dd{max-width:none;font-size:var(--legge)}
+
+/* 4. i quattro passi: il numero a mano a sinistra, il testo a destra */
+.passi{min-height:100svh;padding:var(--alto) var(--g) var(--basso);justify-content:flex-start;gap:30px}
+.passi h2{font-size:calc(var(--largo)*.217)}
+.passi ol{flex:1;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:0}
+.passi li{display:grid;grid-template-columns:calc(var(--largo)*.21) minmax(0,1fr);grid-template-rows:auto 1fr;padding:15px 0 20px}
+.passi li::before{grid-row:1/3;margin:0;font-size:calc(var(--largo)*.25);line-height:.86}
+.passi h3{margin:0 0 .28em;font-size:calc(var(--largo)*.108)}
+.passi p{min-height:0;font-size:var(--legge)}
+
+/* 5. perche' serve: i tre motivi, poi le due barre da bordo a bordo */
+.web .paga{min-height:0;height:auto;display:block;padding:var(--alto) var(--g) var(--basso)}
+.web .paga>h2{font-size:calc(var(--largo)*.178)}
+.motivi{display:block;margin-top:28px}
+.motivi>div{border-top:2px solid var(--nero);padding:15px 0 22px}
+.web .motivi h3{word-spacing:.1em;margin-bottom:.28em;font-size:calc(var(--largo)*.108)}
+.web .barre{display:block;margin-top:26px}
+.web .barre h2{font-size:calc(var(--largo)*.108);line-height:.98;text-wrap:balance}
+.web .barre .righe{display:block;margin-top:22px}
+.web .barre .riga{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;height:calc(var(--largo)*.36);padding:0 0 0 var(--g)}
+.web .barre .riga+.riga{margin-top:12px}
+.web .barre .riga em{order:1;padding:0;font-size:calc(var(--largo)*.19);line-height:.9}
+.web .barre .riga b{order:2;padding:0;word-spacing:.12em;font-size:calc(var(--largo)*.083);line-height:1.1}
+.web .barre .riga.r.corta{justify-content:center;gap:0}
+.corta em,.corta b{margin-left:calc(100% + 14px)}
+.web .barre .nota{margin:22px var(--g) 0;font-size:clamp(19px,5.1vw,28px);text-wrap:pretty}
+
+/* 6. chiusura: la rotella gira accanto a "il sito", come mentre si carica */
+.fine{min-height:100svh;padding:var(--alto) var(--g) var(--basso);justify-content:space-between;gap:26px}
+.attorno{display:flex;flex-wrap:wrap;column-gap:24px;margin:0;font-size:clamp(25px,7.4vw,46px);line-height:1.1;text-wrap:balance}
+.attorno a{display:flex;align-items:center;min-height:48px;margin:8px 0 0;font-size:clamp(25px,7.1vw,42px)}
+
+/* mentre l'occhio d'ingresso si apre, contattaci prende gia' il verde della pagina sotto (se no per un attimo ha l'alone bianco) */
+.ingresso,body:has(.ingresso) a{pointer-events:none}
+
+/* telefono girato di lato: i titoli si misurano sull'altezza, se no una parola riempie lo schermo */
+@media(min-aspect-ratio:1/1){
+.web{--largo:96svh;--legge:22px}
+.idea p,.parti header p,#frase .sotto i{font-size:25px}
+.parti header p{max-width:none}
+.parti h2,.web .paga>h2{text-wrap:balance}
+.attorno{max-width:660px}
+#frase .sotto{margin-top:10px}#frase .sotto i{text-wrap:wrap}
+.passi li,.motivi>div,.treparti div{padding-bottom:16px}
+.attorno,.attorno a{font-size:26px}
+}
+@media(min-width:600px){.passi p,.web .motivi p,.treparti dd{text-wrap:balance}}

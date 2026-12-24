@@ -1,0 +1,65 @@
+/* apertura da telefono: solo sotto gli 800px */
+.apre,.due{--lar:calc(100vw - 2*var(--g))}.studio{--lar:calc(100vw - 2*var(--g))}
+
+/* 1: il nome di vetro, dipinto sul video */
+.lente{position:absolute;pointer-events:none}
+
+/* 2: il menu. studio al centro esatto dello schermo, dub e web sopra, prod sotto */
+@media(max-aspect-ratio:1/1){
+.due{--k:min(1vw,.585svh)}
+/* il centro resta il centro anche quando la barra dell'indirizzo si ritira */
+.scelte{grid-template:1fr auto 1fr/1fr 1fr;gap:calc(var(--k)*9 + (100svh - 160vw)*.12) 0;transform:translateY(calc((100dvh - 100svh)/2))}
+.scelte a{font-size:calc(var(--k)*6.6);gap:.4em;justify-self:center;touch-action:manipulation;-webkit-touch-callout:none}
+.scelte [data-s=dub],.scelte [data-s=web]{align-self:end}
+.scelte [data-s=dub]{justify-self:center;grid-area:1/1}.scelte [data-s=web]{grid-area:1/2}
+.scelte [data-s=prod]{justify-self:center;align-self:start;grid-area:3/1/4/3}
+.scelte [data-s=studio]{grid-area:2/1/3/3;font-size:calc(var(--k)*14.2)}
+.gesto{width:calc(var(--k)*25);height:calc(var(--k)*21.500)}[data-s=prod] .gesto{width:calc(var(--k)*28);height:calc(var(--k)*24.500)}
+[data-s=studio] .gesto{width:calc(var(--k)*46);height:calc(var(--k)*33.500)}
+[data-s=studio] .gesto canvas{inset:calc(var(--k)*-1.1) auto auto calc(var(--k)*5.400);width:calc(var(--k)*35.200);height:calc(var(--k)*35)}
+}
+/* al tocco la macchia spunta dietro al segno; passato il dito non resta niente */
+.scelte a:hover path{transform:scale(0)}
+.scelte a.tocco path,.scelte a:focus-visible path{transform:none}
+
+/* 3: la frase riempie la larghezza, imagination. da margine a margine. le luci stanno dentro le lettere */
+.lim{display:flex;align-items:center;padding:calc(66px + var(--sopra)) var(--g) calc(58px + var(--sotto))}
+.buio{display:none}
+.lim .fr{position:static;width:100%;padding-bottom:.12em;font-size:min(calc(var(--lar)*.32),19svh);line-height:.84;letter-spacing:-.055em;text-indent:-.03em;color:transparent;background-color:#C9C5BC;background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text}
+.lim .fr b{display:block;font-size:.572em;line-height:1.06;text-indent:-.02em}
+
+/* 4: il titolo su quattro righe, l'occhio nell'angolo che resta libero, le quattro voci una sotto l'altra */
+.quattro{height:auto;min-height:100svh;padding:calc(76px + var(--sopra)) var(--g) calc(62px + var(--sotto));gap:min(24px,2svh)}
+.quattro h2{white-space:normal;font-size:min(calc(var(--lar)*.164),9.500svh);line-height:.92;width:6.200em}
+.quattro canvas{top:calc(80px + var(--sopra));width:min(27vw,17svh)}
+.quattro dl{grid-template-columns:1fr;gap:clamp(9px,calc((100svh - 750px)*.09 + 9px),24px)}
+.quattro dl div{padding-top:8px}
+.quattro dt{font-size:clamp(25px,7vw,42px);margin-bottom:.12em}
+.quattro dd{font-size:var(--legge);line-height:1.12;min-height:0;text-wrap:balance}
+/* prod sta sulla riga sopra, web e dub su quella sotto: ognuno allarga il suo bersaglio dalla parte libera */
+.quattro a{padding:0 8px 22px;margin:0 -8px}.quattro a[href^=prod]{padding:22px 8px 0}
+
+/* 5: l'occhio e la domanda sono un blocco solo al centro, la domanda riempie la larghezza, la firma chiude in basso */
+.chiede{height:auto;min-height:100svh;display:flex;flex-direction:column;padding:calc(76px + var(--sopra)) var(--g) calc(74px + var(--sotto))}
+.chiede .fondale{position:static;flex:none;width:min(44vw,25svh);height:min(36.500vw,20.700svh);margin:auto 0 min(5vw,2.600svh)}
+.chiede .ink{position:static;font-size:min(calc(var(--lar)*.232),17svh);line-height:.87;width:4.400em}
+/* qual e' / il tuo / obiettivo? */
+.chiede .ink::before{content:"";float:right;width:1.400em;height:1.700em}
+.payoff{position:static;flex:none;margin-top:auto;width:min(56vw,40svh)}
+
+/* telefono girato di lato: titolo su due righe, le quattro voci a due a due, l'occhio della domanda a destra come sul computer */
+@media(min-aspect-ratio:1/1){
+.due{--k:min(1.08svh,.64vw)}
+.lim .fr{width:max-content;font-size:21svh}.lim .fr b{font-size:1.200em;line-height:.9}
+.quattro{padding-top:calc(64px + var(--sopra));gap:8px}
+.quattro h2{width:auto;white-space:nowrap;font-size:min(7vw,12.5svh);line-height:.94}
+.quattro dl div{padding-top:5px}
+.quattro canvas{width:min(17vw,26svh)}
+.quattro dl{grid-template-columns:1fr 1fr;gap:7px 24px}
+.quattro dt{font-size:25px;margin-bottom:.04em}.quattro dd{font-size:21px}
+.chiede{height:100svh;display:block}
+.chiede .fondale{position:absolute;margin:0;right:var(--g);top:64px;width:min(27vw,46svh);height:min(24vw,40svh)}
+.chiede .ink{position:absolute;left:var(--g);bottom:78px;width:auto;font-size:min(11vw,25svh)}
+.chiede .ink::before{content:none}
+.payoff{position:absolute;right:var(--g);bottom:84px;top:auto;left:auto;width:min(24vw,44svh)}
+}

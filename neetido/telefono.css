@@ -1,0 +1,24 @@
+/* telefono, le regole comuni: si carica solo sotto gli 800px o col telefono di lato (media nel link), per ultimo prima del css della sezione. il computer non lo vede */
+:root{--n:9;--g:20px;--sopra:env(safe-area-inset-top,0px);--sotto:env(safe-area-inset-bottom,0px);--legge:clamp(21px,5.7vw,30px)}
+html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+a,button{touch-action:manipulation}
+
+/* testata: nome a sinistra, riga in serif a destra, sulla stessa linea */
+.testa{padding:calc(6px + var(--sopra)) var(--g) 4px;transition:transform .21s steps(5)}
+.testa.via{transform:translateY(-110%)}
+.testa.piena{background:var(--fondo-testa,var(--carta))}
+.testa .nome{font-size:clamp(25px,6.9vw,34px);padding:9px 0 11px}
+.testa .riga{font-size:clamp(19px,5.1vw,26px);padding:9px 0 9px 12px}
+
+/* contattaci: stesso posto, un alone del colore che ha sotto lo stacca dalle scritte che passano */
+.contatti{bottom:calc(4px + var(--sotto));min-height:48px;padding:0 24px;font-size:21px}
+.contatti::before{content:"";position:absolute;z-index:-1;inset:3px 2px 1px;border-radius:52% 48% 55% 45%/60% 52% 48% 40%;background:var(--alone,transparent)}
+.contatti:not(.sopra){text-shadow:0 0 2px var(--vela),0 0 4px var(--vela),0 0 6px var(--vela)} /* dello stesso colore del fondo: si vede solo se sotto passa qualcosa */
+
+/* serigrafia: un livello fisso, leggero */
+.stampa-seri{opacity:.16}
+
+/* mentre l'occhio si apre non si tocca niente sotto */
+.ingresso,body:has(.ingresso) a{pointer-events:none}
+/* i puntini del foglio: piu' radi, il serif ci passa sopra */
+main{background-size:calc(var(--u)*2) calc(var(--u)*2)}

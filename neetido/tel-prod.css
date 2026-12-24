@@ -1,0 +1,69 @@
+/* prod da telefono: solo sotto gli 800px */
+
+/* la testata lascia il posto alla parte fissa che sale */
+.cede .testa{transform:translateY(-110%)}
+
+/* 1. create. in tre righe che riempiono lo schermo, sopra un video solo gia' montato */
+.guarda video:first-child{visibility:visible}
+
+/* 2 e 3. la parola riempie la larghezza (la misura la fa prod.js), sotto la riga in serif */
+.blender .fermo{background:var(--carta)}
+.blender canvas{z-index:0}
+/* grande quanto lo schermo dietro al disegno: da due pixel trasparenti l'iphone non lo farebbe andare avanti */
+.blender video{z-index:-1;inset:0;width:100%;height:100%;opacity:1}
+.prod .d{right:var(--g);bottom:calc(76px + var(--sotto));gap:14px}
+.d p{line-height:.82;white-space:nowrap}
+.d i{font-size:clamp(23px,6.2vw,36px);line-height:1.08;text-wrap:balance}
+
+.blender .d:first-of-type i{text-shadow:0 0 3px var(--carta),0 0 3px var(--carta),0 0 5px var(--carta),0 0 5px var(--carta),0 0 8px var(--carta),0 0 8px var(--carta),0 0 8px var(--carta)}
+
+/* 4. i video: gli orizzontali da bordo a bordo, i verticali in una riga che si scorre col dito o in coppia */
+@media(max-aspect-ratio:1/1){
+.fila{display:block;padding:calc(76px + var(--sopra)) 0 calc(84px + var(--sotto))}
+.pari{flex-wrap:wrap;gap:0 12px;margin-bottom:34px}
+.pari:last-child{margin-bottom:0}
+.pari figure{flex:1 0 100%;margin-bottom:26px}
+.pari figure:last-child{margin-bottom:0}
+.pari .film{overflow:hidden}
+.solo .film{max-height:none}
+.pari figcaption,.fila .alto figcaption{display:flex;flex-wrap:wrap;width:auto;gap:.1em .4em;padding:11px var(--g) 0;font-size:clamp(20px,5.4vw,30px);white-space:normal}
+.fila b{white-space:nowrap}
+.fila i{font-size:max(19px,.92em);white-space:nowrap}
+/* tutti verticali: scorrono di lato, il terzo spunta e lo fa capire */
+.pari:not(:has(figure:not(.alto))){flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 var(--g);padding:0 var(--g) 6px;margin-bottom:28px;scrollbar-width:none}
+.pari:not(:has(figure:not(.alto)))::-webkit-scrollbar{display:none}
+.pari:not(:has(figure:not(.alto))) figure{flex:0 0 auto;width:calc(var(--r)*min(106vw,64svh));margin:0;scroll-snap-align:start}
+.alto figcaption.alto,.pari .alto figcaption{padding-left:2px;padding-right:0}
+/* due verticali con un orizzontale: prima la coppia, poi lui da solo */
+.pari:has(.alto):has(figure:not(.alto)) .alto{flex:1 0 40%;order:-1}
+.pari:has(.alto):has(figure:not(.alto)) .alto:first-child{padding-left:var(--g)}
+.pari:has(.alto):has(figure:not(.alto)) .alto:last-child{padding-right:var(--g)}
+.pari:has(.alto):has(figure:not(.alto)) figure:not(.alto){margin:0}}
+/* telefono girato di lato: righe giustificate come sul computer, cosi' ogni video sta intero nello schermo */
+@media(min-aspect-ratio:1/1){
+.fila{padding:calc(70px + var(--sopra)) var(--g) 80px;gap:22px}
+.pari{gap:12px}
+.solo .film{max-height:78svh}
+.pari .film{overflow:hidden}
+.fila figcaption,.fila .alto figcaption{display:block;width:auto;white-space:nowrap;padding-top:9px;font-size:clamp(17px,2.5vw,20px)}
+.fila i{display:block;font-size:19px;line-height:1.1}
+.fila figure:not(.alto) i{display:inline;margin-left:.4em}
+.prod .fine{justify-content:center}
+.d i{font-size:24px}.prod .d{gap:8px;bottom:calc(62px + var(--sotto))}
+.blender .d:nth-of-type(3){color:var(--carta)} /* qui la scritta finisce sulle lettere nere */
+}
+
+/* il suono: segno piccolo nell'angolo, il dito ha 48px */
+.suono{right:4px;bottom:4px;width:48px;height:48px;padding:11px 9px}
+.suono .onde path{stroke-width:5}
+/* senza filtro: su Safari pesa e lascia segni. il contorno lo fa il tratto */
+.suono{filter:none}.suono .cassa{stroke:#141414;stroke-width:3;paint-order:stroke}
+
+/* contattaci: il chiaro con l'ombra solo se sotto c'e' davvero un video */
+.sufilm .contatti.contatti:not(.sopra){color:var(--tono,#58574F);text-shadow:0 0 2px var(--vela),0 0 4px var(--vela),0 0 6px var(--vela)}
+.nudo .contatti::before{background:none}
+
+/* 5. la cinepresa intera sopra la frase */
+.prod .fine{justify-content:flex-end;gap:5svh;padding:calc(76px + var(--sopra)) var(--g) calc(96px + var(--sotto))}
+.prod .fondale{position:static;width:72vw;height:min(50svh,112vw);max-width:100%}
+@media(min-aspect-ratio:1/1){.prod .fine{justify-content:center}.prod .fondale{position:absolute;right:calc(var(--g)*1.5);top:60px;width:58svh;height:calc(100svh - 60px)}}

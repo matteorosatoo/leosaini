@@ -1,0 +1,151 @@
+/* dub da telefono: solo sotto gli 800px */
+
+/* 1. apertura: la frase riempie lo schermo (gli a capo li sceglie dub.js), sotto la riga va a capo intera */
+.cambia{display:flex;flex-direction:column;justify-content:flex-end;padding:calc(76px + var(--sopra)) var(--g) calc(74px + var(--sotto))}
+.gig,.gig[dir=rtl]{position:static;margin-left:-.03em}
+.gig[dir=rtl]{align-self:flex-end;margin:0 -.03em 0 0}
+.sotto{position:static;display:block;margin-top:16px;min-height:62px;font-size:26px;line-height:31px;text-wrap:balance}
+.gig[dir=rtl]+.sotto{direction:rtl}
+.sotto b{font-size:26px;line-height:31px}
+.sotto b::after{content:" "}
+.sotto i{font-size:27px;line-height:31px;white-space:normal}
+.sotto i.stampa{font-size:22px;line-height:31px}
+
+/* 2. separiamo, traduciamo, rimontiamo: parola a tutta larghezza, onde fino in fondo */
+.tracce{height:210svh;--serif:clamp(27px,7.6vw,44px)}
+.verbi p{left:var(--g);right:var(--g);top:calc(74px + var(--sopra));gap:10px;justify-items:start}
+.verbi b{width:max-content;margin-left:-.03em;padding-bottom:.06em}
+.verbi i{font-size:var(--serif);line-height:1.04;text-wrap:balance}
+#onde{top:calc(100px + 17vw + 2.08*var(--serif) + var(--sopra));bottom:auto;height:calc(100svh - 168px - 17vw - 2.08*var(--serif) - var(--sopra) - var(--sotto))}
+
+/* 3. perche' doppiare: titolo, tre motivi, grafico, nota, uno sotto l'altro */
+.paga{display:block;height:auto;min-height:0;padding:calc(76px + var(--sopra)) var(--g) calc(40px + var(--sotto))}
+.paga h2{font-size:14.2vw;line-height:.88;white-space:normal;text-wrap:balance}
+.motivi{display:grid;gap:26px;margin-top:34px}
+.motivi h3{margin-bottom:.16em;font-size:min(8.4vw,52px)}
+.motivi p{max-width:none;font-size:var(--legge);line-height:1.16;text-wrap:pretty}
+.barre{display:block;margin-top:46px}
+.barre h3{font-size:min(6.6vw,42px);line-height:1.02;text-wrap:balance}
+.barre .righe{grid-auto-rows:auto;gap:9px;margin-top:18px}
+.barre .riga,.barre .riga.r{height:68px;padding:0 0 0 18px;transition-delay:calc(var(--i,0)*.09s)}
+.barre .riga.r{height:100px;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px}
+.barre .riga b,.barre .it b{padding:0;font-size:min(6.3vw,25px)}
+.barre .riga em{padding:0;font-size:54px;line-height:.88;letter-spacing:-.06em}
+.barre .it em{position:absolute;left:100%;padding-left:12px;font-size:25px;line-height:1;letter-spacing:-.045em;color:var(--nero)}
+.barre .nota{margin-top:22px;font-size:21px;line-height:1.18;text-wrap:pretty}
+
+/* 4. case study: riquadri che scorrono col dito e si agganciano, il prossimo si intravede */
+.casi{height:auto;min-height:0;display:block;padding:calc(76px + var(--sopra)) 0 calc(70px + var(--sotto))}
+.casi h2{margin:0 var(--g) 16px;font-size:min(10.8vw,74px);line-height:.95;white-space:nowrap}
+.duo{display:flex;gap:12px;padding:0 var(--g);overflow:auto hidden;scroll-snap-type:x mandatory;scroll-padding:0 var(--g);overscroll-behavior-x:contain;scrollbar-width:none}
+.duo::-webkit-scrollbar{display:none}
+.caso{flex:none;width:min(80vw,400px);height:clamp(500px,calc(100svh - 212px),740px);display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);gap:12px;padding:12px;scroll-snap-align:start;scroll-snap-stop:always}
+.caso .nom,.caso .dat,.caso .tasto,.gra{position:relative;inset:auto}
+.caso .nom{grid-row:1;justify-self:start}
+.caso .bl:not(.enorme):not(.mez){font-size:min(4.9vw,20px);padding:.22em .42em .32em}
+.gra{grid-row:2;justify-self:end;width:47%;margin-top:4px;border:0;gap:8px}
+.gra b{font-size:17px;letter-spacing:-.02em}
+.gra i:not(.r) b{left:50%;right:auto;bottom:calc(100% + 4px);transform:translateX(-50%);padding:3px 5px 5px;background:var(--nero)}
+.caso .dat{grid-row:3;gap:4px}
+.caso .bl.enorme{font-size:min(21.4vw,92px)}
+.caso .bl.mez{font-size:min(13vw,54px);margin-top:4px;padding-left:.15em}
+.caso .tasto,.caso:hover .tasto{grid-row:4;justify-content:center;min-height:54px;font:900 25px/1 Testo,Arial,sans-serif;letter-spacing:-.04em;background:var(--carta)}
+.caso:active .tasto{background:var(--dub)}
+.caso img,.caso:hover img{height:calc(100% - 78px - min(37vw,146px));filter:grayscale(1) brightness(.78)} /* la foto sta in alto: i volti restano sopra al numero */
+.caso[data-k=lon] img{object-position:52% 50%}
+.caso[data-k=nig] img{object-position:58% 50%}
+.caso[data-k=vn] img{object-position:42% 50%}
+
+/* il dettaglio: video sopra, lingue da toccare, dati grandi sul nero, poi si scorre la storia */
+.dett{overscroll-behavior:contain;touch-action:pan-y}
+.dett .chiudi{top:calc(12px + var(--sopra));right:12px;min-height:48px;padding:0 20px 2px;font-size:20px;background:var(--dub);color:var(--nero)}
+.girato{height:calc(100svh - 34px);min-height:560px;display:grid;grid-template:minmax(0,1fr) auto 232px auto/minmax(0,1fr);padding-bottom:12px}
+[data-let=nig]{height:min(100svh - 34px,68vw + 372px)} /* questo video ha le scritte dentro: resta largo, senza tagliarle */
+.girato>video{position:relative;inset:auto;grid-area:1/1;object-position:var(--dove,50%) 50%}
+.girato .titolo{top:calc(12px + var(--sopra));left:12px;max-width:calc(100vw - 134px);padding:.62em .6em .72em;font-size:20px;line-height:1.02;text-wrap:balance}
+[data-let=vn] .titolo.titolo{grid-area:1/1/2/2;top:auto;bottom:0;max-width:calc(100vw - 24px)} /* titolo lungo: in basso, il volto resta scoperto */
+.girato .ling{grid-area:2/1;position:static;display:flex;gap:5px;width:auto;max-width:none;margin:10px var(--g) 0;padding:0;overflow:visible;background:none}
+.girato .ling button{flex:1 1 0;min-height:52px;padding:0 0 3px;font:900 21px/1 Testo,Arial,sans-serif;letter-spacing:-.04em;text-align:center;background:var(--carta);color:var(--nero)}
+.girato .ling [aria-pressed=true]{background:var(--dub);color:var(--nero)}
+.d,.col2,.fascia,[data-d=fuori]:not(.fascia){grid-area:3/1;position:relative;inset:auto;align-self:start;margin:16px var(--g) 0;gap:6px}
+.girato .bl:not(.titolo){width:fit-content;max-width:100%;padding:0;background:none;clip-path:polygon(-5% -20%,105% -20%,105% 120%,-5% 120%);font-size:21px;line-height:1.06;white-space:normal;text-wrap:balance}
+.girato .bl.bl.enorme{margin-left:-.03em;font-size:min(26.4vw,132px);line-height:.8;white-space:nowrap}
+.girato [data-d=voce] .bl.enorme{font-size:min(16.6vw,84px)}
+.girato [data-d=voce] .bl.mano{margin-top:8px;font:400 27px/1.05 Libro,Georgia,serif}
+.girato .d.elenco2{gap:0;align-self:center;left:auto;right:auto;justify-items:start;text-align:left}
+.girato .d.elenco2 .bl{font-size:calc(min(10.6vw,48px)*var(--k));line-height:.98;white-space:nowrap}
+/* il confronto: due strisce sdraiate, quella di sempre e quella nuova */
+.girato .col2{align-self:end;height:auto;display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:5px;margin-bottom:8px}
+.col2 div{width:var(--v);height:32px;background:var(--carta);transform-origin:left}
+.col2 .r{background:var(--dub)}
+.d.c.col2 div{animation-name:stende}
+@keyframes stende{from{transform:scaleX(0)}}
+.col2 b,.col2 .r b{inset:0 auto 0 100%;padding-left:10px;font-size:20px;line-height:30px;white-space:nowrap;text-shadow:none}
+.col2 .r b{left:0;right:auto}
+.girato .fascia{align-self:end;height:46px;margin:0 0 32px}
+.fascia div{height:46px;padding:0 0 3px var(--g);background:var(--carta);overflow:visible}
+.fascia div:last-child:not(.r){padding:0}
+.fascia b,.fascia div:last-child b{font-size:clamp(17px,4.7vw,20px);line-height:1;white-space:nowrap}
+.fascia div:last-child b{position:absolute;right:var(--g);top:calc(100% + 7px);color:var(--carta)}
+.tappe{grid-area:4/1;position:static;gap:5px;margin:0 var(--g);padding:0;overflow:visible;background:none}
+.tappe button{flex:1 1 0;min-height:54px;padding:5px 2px 9px 9px;font-size:17px;line-height:1.04;text-align:left;white-space:normal;color:var(--carta);background:rgba(245,243,238,.16)}
+
+.storia{min-height:0;gap:26px;padding:16px var(--g) calc(36px + var(--sotto))}
+.storia p{grid-template-columns:minmax(0,1fr);gap:10px}
+.storia .bl.enorme{font-size:min(20.4vw,150px)} /* mai sotto al tasto chiudi */
+.storia span{max-width:none;font-size:clamp(25px,6.7vw,38px);line-height:1.1;text-wrap:pretty}
+.storia .tasto{justify-self:stretch;justify-content:center;min-height:58px;font:900 24px/1 Testo,Arial,sans-serif;letter-spacing:-.04em}
+
+/* 5. i commenti: uno sotto l'altro, ognuno nella sua nuvola intera */
+.dicono{display:block;min-height:0;padding:calc(76px + var(--sopra)) var(--g) calc(56px + var(--sotto))}
+.dicono h2{font-size:min(13.4vw,92px);line-height:.92;text-wrap:balance}
+.voci{grid-template:none/minmax(0,1fr);gap:44px;margin-top:38px}
+.voce.prima{grid-column:auto;grid-template-columns:minmax(0,1fr)}
+.voce,.voce.prima{gap:18px}
+.voce .dice .bl{padding:.12em 5vw .24em;font:900 min(8.6vw,58px)/1 Testo,Arial,sans-serif;letter-spacing:-.05em}
+.voce:nth-child(3) .dice .bl{font-size:min(11.6vw,78px)}
+.voce:nth-child(4) .dice .bl{font-size:min(12.6vw,84px)}
+.voce.prima .dice .bl:nth-of-type(n){margin-left:0;padding:.12em 5vw .22em;font:900 min(9.6vw,64px)/1 Testo,Arial,sans-serif}
+.voce.prima .dice .bl:nth-of-type(-n+2){padding:.13em 5vw .19em;font:900 min(14.8vw,108px)/.8 Inchiostro,Arial,sans-serif}
+.voce small,.voce.prima small{max-width:none;padding:0;gap:3px;font-size:var(--legge);line-height:1.12}
+.voce small b,.voce.prima small b{font-size:clamp(18px,5.3vw,32px);white-space:nowrap}
+.voce:hover .bl.bl.bl{color:var(--carta)}.voce:hover .nuvola{fill:var(--nero)}
+.voce:active .bl.bl.bl{color:var(--nero)}.voce:active .nuvola{fill:var(--dub)}
+.voce:not(.vista) .dice{visibility:hidden}
+.voce.vista .bl,.voce.vista .nuvola path{animation:spunta .21s steps(5) calc(var(--i)*.1s) backwards}
+@media (prefers-reduced-motion:reduce){.voce.vista .bl,.voce.vista .nuvola path{animation:none}}
+
+/* 6. chiusura: la frase riempie, il mondo sta sotto, piccolo e intero */
+.fine{padding:calc(80px + var(--sopra)) var(--g) 0}
+.fondale{right:var(--g);bottom:calc(72px + var(--sotto));width:var(--m);height:var(--m)}
+
+/* telefono girato di lato: tutto si misura sull'altezza, che e' poca */
+@media(min-aspect-ratio:1/1){
+.tracce{--serif:25px}
+#onde{top:calc(76px + 20svh + 30px);height:calc(80svh - 76px - 30px - 58px - var(--sotto))}
+.paga h2{font-size:min(9.4vw,17svh)}
+.motivi h3{font-size:min(8.4vw,36px)}.motivi p{font-size:22px}
+.barre h3{font-size:30px}
+.casi h2{font-size:min(10.8vw,15svh)}
+.caso{height:500px;width:min(64vw,380px)}
+.caso .bl.enorme{font-size:80px}
+.dicono h2{font-size:min(13.4vw,17svh)}
+.voce .dice .bl.bl,.voce.prima .dice .bl.bl:nth-of-type(n){font-size:min(8.6vw,11svh)}
+.voce.prima .dice .bl.bl:nth-of-type(-n+2){font-size:min(14vw,17svh)}
+.voce small,.voce.prima small{font-size:22px}
+.fine .fondale{right:-3vw;bottom:-6svh;width:84svh;height:84svh}
+/* il dettaglio: video a sinistra, lingue e dati a destra, tutto in una schermata */
+.girato,[data-let=nig]{height:100svh;min-height:330px;grid-template:auto minmax(0,1fr) auto/38% 62%}
+.girato>video{grid-area:1/1/4/2}
+.girato .titolo,[data-let=vn] .titolo.titolo{grid-area:auto;top:calc(12px + var(--sopra));bottom:auto;max-width:calc(38vw - 24px)}
+.girato .ling{grid-area:1/2;margin:12px 120px 0 14px}
+.girato .d.d,.girato .d.col2,.girato .d.fascia{grid-area:2/2}
+.girato .d:not(.fascia){margin:10px 16px 0}
+.girato .d.fascia{margin-right:16px}
+.girato .bl.bl.enorme{font-size:min(15vw,24svh)}.girato [data-d=voce] .bl.enorme{font-size:min(9vw,17svh)}
+.girato .d.elenco2 .bl{font-size:calc(min(6vw,44px)*var(--k))}
+.tappe{grid-area:3/2;margin:0 16px}
+.storia .bl.enorme{font-size:20svh}.storia span{font-size:25px}.storia{gap:20px}
+}
+/* tablet stretto e di lato: righe lunghe, niente parole sole in fondo */
+@media(min-width:600px){.motivi p{text-wrap:balance}}

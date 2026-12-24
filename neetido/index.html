@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>neetido</title>
+<meta name="description" content="neetido: direzione creativa, doppiaggio in tutte le lingue, siti e software su misura, video.">
+<link rel="canonical" href="https://neetido.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="neetido">
+<meta property="og:title" content="neetido">
+<meta property="og:description" content="neetido: direzione creativa, doppiaggio in tutte le lingue, siti e software su misura, video.">
+<meta property="og:url" content="https://neetido.com/">
+<meta property="og:image" content="https://neetido.com/img/condividi.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/segno.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icona-180.png">
+<link rel="preload" href="font/neetido-inchiostro-testo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="apertura.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="leo.css">
+<link rel="stylesheet" href="sezioni-segni.css">
+<link rel="stylesheet" href="telefono.css" media="(max-width:799px),(pointer:coarse) and (max-height:500px)">
+<link rel="stylesheet" href="tel-apertura.css" media="(max-width:799px),(pointer:coarse) and (max-height:500px)">
+</head>
+<body>
+<header class="testa">
+  <a class="nome" href="#" id="su">neetido<span class="st">studio</span></a>
+</header>
+<a class="contatti" href="https://wa.me/393703374793" target="_blank" rel="noopener">contattaci</a>
+<main>
+<h1 class="nascosto">neetido: studio, dub, web, prod</h1>
+
+<!-- 1: il video e basta. il nome e' di vetro, al centro -->
+<section class="apre" id="apre" aria-label="trapped here">
+  <video id="film" autoplay muted loop playsinline preload="auto" poster="img/apertura.jpg"><source src="video/tel/apertura.mp4" media="(max-width:799px),(pointer:coarse) and (max-height:500px)" type="video/mp4"><source src="video/apertura.mp4" type="video/mp4"></video>
+  <div class="vetro" id="vetro" aria-hidden="true"></div>
+  <svg class="bordo" id="bordo" aria-hidden="true"></svg>
+  <button type="button" class="scendi" id="scendi" aria-label="scendi al menu"></button>
+</section>
+
+<!-- 2: il menu. studio al centro dello schermo, gli altri tre in riga sopra -->
+<section class="due" id="due">
+  <nav class="scelte" aria-label="sezioni">
+    <a href="/dub" data-s="dub" aria-label="neetido dub"><span class="gesto" aria-hidden="true"><svg><path/></svg><canvas data-segno="mondo" data-fili="#FF3B2F"></canvas></span><span class="logo" aria-hidden="true"><svg></svg>dub</span></a>
+    <a href="/web" data-s="web" aria-label="neetido web"><span class="gesto" aria-hidden="true"><svg><path/></svg><canvas data-segno="rotella"></canvas></span><span class="logo" aria-hidden="true"><svg></svg>web</span></a>
+    <a href="/prod" data-s="prod" aria-label="neetido prod"><span class="gesto" aria-hidden="true"><svg><path/></svg><canvas data-segno="cinepresa"></canvas></span><span class="logo" aria-hidden="true"><svg></svg>prod</span></a>
+    <a href="#studio" data-s="studio" aria-label="neetido studio"><span class="gesto" aria-hidden="true"><svg><path/></svg><canvas data-segno="occhio"></canvas></span><span class="logo" aria-hidden="true"><svg></svg>studio</span></a>
+  </nav>
+</section>
+
+<!-- 3: lo studio. la frase, poi cosa fa in quattro parti, poi la domanda -->
+<div class="studio" id="studio">
+<section class="lim" data-riga="la direzione creativa"><p class="fr fioca" lang="en">the only limit<br>is our<br><b>imagination.</b></p>
+  <div class="buio" aria-hidden="true"><u class="luce r"></u><u class="luce v"></u><u class="luce b"></u><div class="maschera"><p class="fr">the only limit<br>is our<br><b>imagination.</b></p></div></div>
+</section>
+<section class="quattro" data-riga="la direzione creativa">
+  <h2><span>tu porti l’obiettivo.</span>al resto pensiamo noi.</h2>
+  <canvas data-occhio aria-hidden="true"></canvas>
+  <dl>
+    <div><dt>l’idea.</dt><dd>La troviamo noi. Se ne hai già una, partiamo da quella.</dd></div>
+    <div><dt>il marchio.</dt><dd>Nome, segno e colori, scelti per farti riconoscere.</dd></div>
+    <div><dt>la regia.</dt><dd>Una sola per tutto: i video con <a href="/prod">prod</a>, il sito con <a href="/web">web</a>, le altre lingue con <a href="/dub">dub</a>.</dd></div>
+    <div><dt>e dopo.</dt><dd>Restiamo con te: social, campagne e nuove uscite.</dd></div>
+  </dl>
+</section>
+<section class="chiede" data-riga="l’obiettivo"><canvas class="fondale" data-segno="occhio" data-colore="#CFCBC1" data-bianco="no" aria-hidden="true"></canvas><h2 class="ink">qual è il tuo<br>obiettivo?</h2><svg class="payoff" role="img" aria-label="ideas to see."></svg></section>
+</div>
+
+</main>
+<script src="telefono.js"></script>
+<script src="segni.js"></script>
+<script src="leo.js"></script>
+<script src="contatti.js"></script>
+<script src="occhi.js"></script>
+<script src="nome.js"></script>
+<script src="apertura.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

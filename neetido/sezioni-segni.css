@@ -1,0 +1,26 @@
+/* prima schermata: si scende con un clic ovunque sul video */
+.scendi{position:absolute;inset:0;width:100%;height:100%}
+.scendi:focus-visible{outline-offset:-6px;outline-color:var(--carta)}
+
+/* il menu: studio al centro esatto dello schermo, dub web e prod piu' piccoli in riga sopra. --k = la misura di tutto */
+.due{--k:min(1svh,.64vw);display:block;padding:0;background:var(--carta)}
+.scelte{height:100%;display:grid;grid-template:1fr auto 1fr/1fr auto 1fr;gap:calc(var(--k)*3.6) calc(var(--k)*7)}
+.scelte a{align-self:end;display:grid;justify-items:center;gap:.3em;font:900 calc(var(--k)*4.7)/1 Testo,Arial,sans-serif;text-decoration:none;isolation:isolate}
+.scelte [data-s=dub]{justify-self:end}.scelte [data-s=prod]{justify-self:start}
+.scelte [data-s=studio]{grid-area:2/1/3/4;justify-self:center;font-size:calc(var(--k)*11.4);font-weight:300;font-family:Chiaro,Testo,sans-serif;gap:.16em}
+/* la testata qui non serve: il nome e' gia' scritto quattro volte */
+.giu:not(.instudio) .testa{visibility:hidden}
+
+.logo{white-space:nowrap;letter-spacing:-.045em;color:var(--testo)}
+.logo svg{width:3.288em;height:.796em;margin-right:-.005em;vertical-align:-.012em;fill:var(--nero)}
+
+/* passandoci sopra, dietro al segno spunta la macchia del suo colore */
+.gesto{position:relative;width:calc(var(--k)*17);height:calc(var(--k)*14.5)}
+[data-s=studio] .gesto{width:calc(var(--k)*37);height:calc(var(--k)*27)}
+.gesto canvas{position:absolute;inset:6%;width:88%;height:88%}
+/* piu' alto del suo posto: quando l'occhio si chiude le ciglia vanno sotto */
+[data-s=studio] .gesto canvas{inset:calc(var(--k)*-.9) auto auto calc(var(--k)*4.35);width:calc(var(--k)*28.3);height:calc(var(--k)*28.2)}
+.gesto svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gesto path{fill:var(--luce);transform:scale(0);transform-origin:50% 50%;transition:transform .2s steps(5)}
+[data-s=studio] .gesto path{fill:#fff}
+.scelte a:hover path,.scelte a:focus-visible path{transform:none}

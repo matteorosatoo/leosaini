@@ -1,0 +1,263 @@
+@font-face{font-family:Nota;src:url(font/nota-jp.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+3057,U+3059,U+305D,U+3066,U+306E,U+3079,U+4E16,U+4E2D,U+754C,U+8A00,U+8A9E}
+@font-face{font-family:Nota;src:url(font/nota-sc.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+4E0A,U+4E16,U+4ED6,U+4EE5,U+5176,U+53CA,U+6240,U+6709,U+754C,U+8A00,U+8BED}
+@font-face{font-family:Nota;src:url(font/nota-kr.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+ACC4,U+ACE0,U+ADF8,U+B4E0,U+B9AC,U+BAA8,U+C138,U+C5B4,U+C5B8,U+C758}
+@font-face{font-family:Nota;src:url(font/nota-arabic.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+623,U+627,U+62A,U+62E,U+631,U+639,U+63A,U+643,U+644,U+645,U+648,U+649}
+@font-face{font-family:Nota;src:url(font/nota-hebrew.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+5D0,U+5D4,U+5D5,U+5DB,U+5DC,U+5DD,U+5E2,U+5E4,U+5E8,U+5E9,U+5EA}
+@font-face{font-family:Nota;src:url(font/nota-devanagari.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+901,U+90F,U+914,U+915,U+926,U+928,U+92C,U+92D,U+92F,U+930,U+937,U+938,U+93E,U+93F,U+940,U+941}
+@font-face{font-family:Nota;src:url(font/nota-thai.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+E01,U+E17,U+E19,U+E20,U+E25,U+E27,U+E29,U+E2D,U+E30,U+E31,U+E32,U+E37,U+E41,U+E42,U+E46,U+E48}
+@font-face{font-family:Nota;src:url(font/nota-tight.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+61,U+62,U+63,U+64,U+65,U+67,U+68,U+69,U+6A,U+6B,U+6C,U+6D,U+6E,U+6F,U+70,U+72,U+73,U+74,U+75,U+76,U+77,U+79,U+7A,U+E0,U+E1,U+E4,U+E5,U+EA,U+F4,U+FC,U+119,U+11F,U+15B,U+219,U+3AC,U+3B1,U+3B3,U+3B5,U+3B9,U+3BA,U+3BB,U+3BC,U+3BF,U+3C2,U+3C3,U+3C4,U+3C5,U+3CC,U+3CE,U+430,U+432,U+435,U+437,U+438,U+43A,U+43B,U+43C,U+43D,U+43E,U+440,U+441,U+442,U+443,U+448,U+44B,U+44C,U+44F,U+456,U+1EBF,U+1ECD,U+1EDB,U+1EEF}
+@font-face{font-family:Mondo;src:url(font/mondo-jp.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+3001,U+3002,U+3058,U+3059,U+3066,U+3067,U+306E,U+3079,U+3092,U+540C,U+65E5,U+672C,U+7269,U+8A00,U+8A9E}
+@font-face{font-family:Mondo;src:url(font/mondo-sc.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+3002,U+4E00,U+4E2A,U+4E2D,U+4E8B,U+540C,U+6545,U+6587,U+6BCF,U+7528,U+79CD,U+8A00,U+8BED,U+FF0C}
+@font-face{font-family:Mondo;src:url(font/mondo-kr.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+2E,U+AC19,U+AD6D,U+AE30,U+B4E0,U+B85C,U+B97C,U+BAA8,U+C57C,U+C5B4,U+C5B8,U+C740,U+C774,U+D55C}
+@font-face{font-family:Mondo;src:url(font/mondo-arabic.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+2E,U+60C,U+627,U+628,U+629,U+62A,U+62F,U+631,U+633,U+635,U+639,U+63A,U+641,U+642,U+643,U+644,U+646,U+648,U+64A,U+6CC}
+@font-face{font-family:Mondo;src:url(font/mondo-hebrew.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+2C,U+2E,U+5D0,U+5D1,U+5D4,U+5D5,U+5D9,U+5DB,U+5DC,U+5E1,U+5E2,U+5E4,U+5E8,U+5E9,U+5EA}
+@font-face{font-family:Mondo;src:url(font/mondo-devanagari.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+2C,U+902,U+915,U+920,U+926,U+928,U+92D,U+92E,U+930,U+935,U+937,U+939,U+93E,U+93F,U+940,U+947,U+94D,U+964}
+@font-face{font-family:Mondo;src:url(font/mondo-thai.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+E01,U+E07,U+E14,U+E17,U+E19,U+E20,U+E22,U+E23,U+E27,U+E29,U+E2D,U+E31,U+E32,U+E35,U+E37,U+E38,U+E40,U+E43,U+E44,U+E48}
+@font-face{font-family:Mondo;src:url(font/mondo-tight.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+103,U+10D,U+119,U+131,U+161,U+173,U+17C,U+219,U+3AC,U+3AF,U+3B1,U+3B3,U+3B4,U+3B5,U+3B7,U+3B8,U+3B9,U+3BA,U+3BB,U+3BD,U+3BF,U+3C1,U+3C3,U+3C4,U+3CE,U+430,U+431,U+432,U+433,U+435,U+436,U+437,U+438,U+439,U+43A,U+43B,U+43C,U+43D,U+43E,U+43F,U+440,U+441,U+442,U+443,U+445,U+448,U+44A,U+44B,U+44C,U+44F,U+456,U+457,U+49B,U+1EB1,U+1EBF,U+1EC7,U+1ECD,U+1ED9,U+1EEF}
+@font-face{font-family:Inchiostro;src:url(font/neetido-inchiostro.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Sincero;src:url(font/Sincero-Medio.woff2) format("woff2");font-display:swap}
+[hidden]{display:none!important}
+h2,p{margin:0}
+.nome i{font-style:normal;color:var(--dub)}
+body.rossa .nome i{color:var(--carta)}
+body.scura .testa .nome{color:var(--carta)}body.scura .testa .tasto{background:var(--carta);color:var(--nero)}
+main{background:radial-gradient(circle,rgba(20,20,20,.30) 0 1.700px,transparent 2.200px) 0 0/var(--u) var(--u) var(--carta)}
+.s{position:relative;min-height:100svh;overflow:hidden}
+.fermo{position:sticky;top:0;height:100svh;overflow:hidden}
+video{display:block;width:100%;height:100%;object-fit:cover}
+.fit,.gig,.tre b,.verbi b{font:900 100px/.8 Inchiostro,Mondo,Arial,sans-serif;letter-spacing:-.055em;word-spacing:.09em;white-space:nowrap}
+.mano,.invito,.tre i,.verbi i{font:400 clamp(28px,3vw,58px)/1.05 Libro,Georgia,serif}
+.schermo{position:relative;overflow:hidden;background:var(--nero)}
+button[aria-pressed]{white-space:nowrap}
+
+/* apertura 1: un video solo, ogni striscia e' una lingua */
+.strisce{height:100svh;background:var(--nero)}
+.strisce video{position:absolute;inset:0}
+.colonne{position:absolute;inset:0;display:flex}
+.colonne button{position:relative;flex:1 1 0;overflow:hidden;color:var(--nero);transition:flex-grow .4s steps(5)}
+.colonne button::before{content:"";position:absolute;inset:0 -1px;background:var(--dub);mix-blend-mode:multiply}
+.colonne button::after{content:"";position:absolute;inset:0 -1px;background:var(--dub);opacity:.42}
+.colonne button.su{flex-grow:11;color:var(--carta)}
+.colonne button.su::before,.colonne button.su::after{display:none}
+.colonne span{position:absolute;z-index:1;left:50%;bottom:26px;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);white-space:nowrap;font:900 min(2.200vw,5svh)/.9 Inchiostro,Mondo,Arial,sans-serif;letter-spacing:-.055em}
+.colonne .su span{font-size:min(9vw,15svh)}
+.colonne i{position:absolute;z-index:1;top:150px;left:0;right:0;display:none;font:400 clamp(28px,2.600vw,52px)/1 Sincero,cursive;text-align:center}
+.colonne .su i{display:block}
+.suona .colonne .su i{visibility:hidden}
+.strisce .invito{position:absolute;z-index:2;left:50%;top:72px;transform:translateX(-50%);color:var(--carta);white-space:nowrap;pointer-events:none}
+
+/* apertura 2: la frase cambia lingua */
+.cambia{height:100svh;background:var(--dub)}
+.gig{position:absolute;left:var(--g);bottom:128px}
+.sotto{position:absolute;left:var(--g);right:var(--g);bottom:58px;display:flex;align-items:baseline;gap:18px}
+.sotto b{font:900 clamp(26px,2.400vw,46px)/1.1 Testo,Mondo,Arial,sans-serif;letter-spacing:-.03em}
+.sotto i{font:400 clamp(28px,2.600vw,52px)/1 Libro,Nota,Georgia,serif}
+
+/* apertura 3 e voce: lingue giganti e video */
+.lista{display:flex;flex-direction:column;align-items:flex-start}
+.lista button{font:900 min(9.400vw,16svh)/.98 Inchiostro,Mondo,Arial,sans-serif;letter-spacing:-.055em;margin-left:-.04em;padding-bottom:.06em}
+.lista [aria-pressed=true]{color:var(--dub)}
+.muro{font:900 60px/1 Inchiostro,Mondo,Arial,sans-serif;letter-spacing:-.05em;word-spacing:.12em;padding:4px 0}
+.muro button{font:inherit;letter-spacing:inherit;color:var(--dub);text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.09em}
+.muro [aria-pressed=true]{background:var(--dub);color:var(--nero)}
+.elenco{height:100svh;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--g);padding:74px 0 0 var(--g);align-items:center}
+.elenco .schermo{height:100%}
+.elenco .invito{right:24px;position:absolute;left:24px;bottom:22px;color:var(--carta);text-shadow:0 0 14px #000}
+
+/* risultati 1: la colonna che cresce */
+.cresce{height:230svh}
+.cresce .col{position:absolute;bottom:0}
+.cresce .pri{left:var(--g);width:calc(var(--u)*1.500);background:var(--nero)}
+.cresce .noi{right:var(--g);width:calc(var(--u)*5);background:var(--dub);overflow:hidden}
+.cresce .noi video{position:absolute;left:0;top:0;height:calc(100svh - 76px)}
+.cresce .et{position:absolute;font:900 min(3.200vw,6svh)/1 Testo,Mondo,Arial,sans-serif;letter-spacing:-.045em}
+.cresce .e1{left:var(--g)}.cresce .e2{right:calc(var(--g) + var(--u)*5 + 18px);bottom:26px;color:var(--dub)}
+.cresce .num{position:absolute;left:var(--g);top:12svh;font:900 min(14.200vw,29svh)/.8 Inchiostro,Mondo,Arial,sans-serif;letter-spacing:-.06em;margin-left:-.03em}
+.cresce .dati{position:absolute;left:var(--g);width:calc(var(--u)*5.700);display:grid;gap:10px}
+.dati b{font:900 min(2.500vw,4.600svh)/1.05 Testo,Mondo,Arial,sans-serif;letter-spacing:-.04em}
+.dati i{font:400 clamp(26px,2.500vw,48px)/1 Sincero,cursive}
+.ling{display:flex;padding:4px;background:var(--nero);color:var(--carta);font-size:18px;width:max-content;max-width:100%}
+.ling button{padding:8px 13px 9px}.ling [aria-pressed=true]{background:var(--dub);color:var(--nero)}
+.cresce .ling{position:absolute;right:calc(var(--g) + 14px);bottom:22px;z-index:2}
+
+/* risultati 2: la scheda */
+.scheda{height:100svh;display:grid;grid-template-columns:minmax(0,6.500fr) minmax(0,5fr);gap:var(--g);padding:84px var(--g) 30px}
+.scheda .sx{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:16px}
+.scheda .schermo .ling{position:absolute;left:14px;bottom:14px}
+.scheda .dx{display:flex;flex-direction:column;justify-content:space-between}
+.scheda .grande{font:900 min(11.700vw,27svh)/.8 Inchiostro,Mondo,Arial,sans-serif;letter-spacing:-.06em;color:var(--dub);margin-left:-.03em}
+.scheda .poi{font:900 min(8.500vw,16svh)/.8 Inchiostro,Mondo,Arial,sans-serif;letter-spacing:-.06em}
+.scheda small{display:block;font:500 clamp(18px,1.500vw,24px)/1.2 Pulito,Arial,sans-serif;margin-top:12px}
+.scheda h3{margin:0;font:900 min(4vw,7svh)/.95 Testo,Mondo,Arial,sans-serif;letter-spacing:-.045em}
+.paesi{margin:0;padding:0;list-style:none;font-size:clamp(18px,1.500vw,24px)}
+.paesi li{display:flex;justify-content:space-between;border-top:3px solid var(--nero);padding:5px 0 6px}
+.paesi li:last-child{border-bottom:3px solid var(--nero)}
+
+/* risultati 3: il video a tutto schermo coi dati sopra, blocchi ritagliati come nei post */
+.girato{height:100svh;background:var(--nero)}
+.girato>video{position:absolute;inset:0}
+.girato p{margin:0}
+.bl{display:block;width:max-content;max-width:100%;background:var(--nero);color:var(--carta);padding:.16em .4em .24em;clip-path:polygon(.6% 4%,99.4% 0,100% 95%,0 100%);font:900 min(2.700vw,5svh)/1 Testo,Mondo,Arial,sans-serif;letter-spacing:-.045em;text-decoration:none}
+.bl.mano{font:400 min(2.900vw,5.400svh)/1 Libro,Georgia,serif;letter-spacing:0}
+.bl.enorme{font:900 min(15vw,27svh)/.8 Inchiostro,Mondo,Arial,sans-serif;letter-spacing:-.06em;padding:.09em .1em .12em .07em}
+.titolo{position:absolute;left:var(--g);top:84px;font-size:min(2vw,3.800svh)}
+.d{position:absolute;left:var(--g);bottom:112px;display:grid;justify-items:start;gap:8px;visibility:hidden}
+.d.c{visibility:visible}
+.d.c .bl{animation:posa .2s steps(5) calc(var(--i,0)*.25s) backwards}
+@keyframes posa{from{clip-path:polygon(0 4%,0 0,0 95%,0 100%)}}
+[data-d=voce] .enorme{font-size:min(10.500vw,19svh)}
+.col2{left:auto;right:var(--g);height:calc(100svh - 230px);grid-template-columns:repeat(2,calc(var(--u)*1.100));align-items:end;justify-items:stretch;gap:10px}
+.col2 div{position:relative;background:var(--nero);transform-origin:bottom}
+.col2 .r{background:var(--dub)}
+.d.c.col2 div{animation:cresce .375s steps(9) backwards}
+.d.c.col2 .r{animation-delay:.35s}
+@keyframes cresce{from{transform:scaleY(0)}}
+.col2 b,.fascia b,.fascia em{font:900 min(1.900vw,3.500svh)/1 Testo,Arial,sans-serif;letter-spacing:-.04em}
+.col2 b{position:absolute;left:0;right:0;top:-1.300em;text-align:center;color:var(--carta);text-shadow:0 0 12px #000}
+.col2 .r b{top:.4em;color:var(--nero);text-shadow:none}
+.fascia{left:0;right:0;bottom:auto;top:calc(50svh - 5svh);height:10svh;display:flex;gap:0}
+.fascia div{height:100%;display:flex;align-items:center;padding-left:var(--g);background:var(--nero);color:var(--carta);flex:1 1 auto;overflow:hidden;white-space:nowrap}
+.fascia div:not(.r){padding-left:16px}
+.fascia .r{flex:none;background:var(--dub);color:var(--nero)}
+.d.c.fascia .r{animation:larga .375s steps(9) backwards}
+@keyframes larga{from{width:0}}
+.fascia em{position:absolute;top:0;height:100%;border-left:4px solid var(--nero);padding:.3em 0 0 .4em;font-style:normal;color:var(--nero)}
+.fascia:has(em){display:flex}.fascia:has(em) .r{align-items:flex-end;padding-bottom:.3em}
+.elenco2 .bl{font-size:calc(min(6.600vw,9.600svh)*var(--k));letter-spacing:-.055em}
+.tappe{position:absolute;left:var(--g);bottom:28px;display:flex;gap:4px;padding:4px;background:var(--nero);color:var(--carta);font-size:18px}
+.tappe button{position:relative;padding:10px 18px 12px;overflow:hidden}
+.tappe i{position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--dub);transform:scaleX(0);transform-origin:left}
+.tappe [aria-pressed=true]{background:var(--carta);color:var(--nero)}
+.girato .ling{position:absolute;right:var(--g);bottom:28px}
+.girato .ling button{padding:10px 13px 12px}
+
+/* quanto vale 1: uno sguardo italiano, tre americani */
+.sguardi{height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px;padding:88px var(--g) 26px}
+.sguardi h2{font:900 min(5vw,9svh)/.92 Testo,Mondo,Arial,sans-serif;letter-spacing:-.045em}
+.sguardi .righe{display:grid;grid-auto-rows:minmax(0,1fr)}
+.sguardi .riga{display:grid;grid-template-columns:calc(var(--u)*3) minmax(0,1fr) auto;align-items:center;border-top:3px solid var(--nero)}
+.sguardi .riga>b,.sguardi .riga>em{font:900 min(2.900vw,5.200svh)/1 Testo,Mondo,Arial,sans-serif;letter-spacing:-.045em}
+.occh{display:flex;gap:10px}
+.occh svg{height:calc((100svh - 390px)/5);width:auto;display:block;flex:none}
+.nota{font:400 clamp(20px,1.500vw,30px)/1.2 Libro,Georgia,serif;max-width:760px}
+
+/* quanto vale 2: il nome del paese e' la barra */
+.barre{height:100svh;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding:84px 0 58px}
+.barre .righe{display:grid;grid-auto-rows:minmax(0,1fr);gap:8px}
+.barre .riga{display:flex;align-items:center;justify-content:space-between;background:var(--nero);color:var(--carta);padding:0 20px 0 var(--g);width:var(--w);transition:width .375s steps(9)}
+.barre:not(.vista) .riga{width:33.333%}
+.barre .riga.r{background:var(--dub);color:var(--nero)}
+.barre b,.barre em{font:900 min(5vw,9.500svh)/1 Testo,Mondo,Arial,sans-serif;letter-spacing:-.045em;padding-bottom:.1em;white-space:nowrap}
+.barre .it b,.barre .it em{font-size:min(3.900vw,7.400svh)}
+.barre .nota{margin-left:var(--g)}
+
+/* come 1: le tracce */
+.tracce{height:380svh}
+.verbi p{position:absolute;left:var(--g);right:var(--g);top:96px;visibility:hidden;display:grid;gap:5svh}
+.verbi p.ora{visibility:visible}
+.verbi b{font-size:min(17.500vw,33svh)}
+#onde{position:absolute;left:0;bottom:50px;width:100%;height:40svh}
+#onde text{font:900 26px Testo,Mondo,Arial,sans-serif;letter-spacing:-.04em}
+/* come 2: i tre verbi */
+.tre{display:grid;align-content:space-evenly;padding:76px var(--g) 30px}
+.tre p{display:flex;align-items:baseline;gap:.5em;flex-wrap:wrap}
+.tre b{font-size:min(10.500vw,26svh)}.tre i{font-size:clamp(26px,2.500vw,50px)}
+
+.fine{position:relative;height:100svh;background:var(--dub);display:flex;flex-direction:column;justify-content:space-between;padding:100px var(--g) 40px}
+.fine>div{display:flex;align-items:center;justify-content:space-between;gap:24px}
+
+/* solo per scegliere: non fa parte del sito */
+.prova{position:fixed;z-index:30;left:50%;top:8px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:3px;white-space:nowrap;background:var(--prod);color:#fff;font-size:17px;border-radius:30px}
+.prova span{padding:0 8px 0 14px}
+.prova button{width:40px;height:40px;border-radius:50%}
+.prova [aria-pressed=true]{background:#fff;color:var(--nero)}
+.pu{fill:var(--luce)}
+.invito{background:var(--nero);padding:6px 16px 10px;text-shadow:none!important}.elenco .invito{right:auto}
+/* gli alfabeti che si legano o hanno segni sopra e sotto */
+:is(:lang(ar),:lang(fa),:lang(ur),:lang(hi),:lang(mr),:lang(th),:lang(he)):is(.gig,.muro span,.colonne button,#scritta),.colonne :is(:lang(ar),:lang(hi),:lang(th),:lang(he)) span{letter-spacing:0}
+.gig.gig:is(:lang(ar),:lang(hi),:lang(th),:lang(vi)){line-height:1.12}
+.gig.gig:is(:lang(ja),:lang(zh),:lang(ko)){line-height:1}
+.gig{line-height:.92}
+.gig[dir=rtl]{left:auto;right:var(--g)}
+.bl{word-spacing:.12em}
+.fascia{top:auto;bottom:100px;height:9svh}
+[data-d=fuori]:not(.fascia){bottom:calc(118px + 9svh)}
+.sotto i.stampa{font:500 clamp(20px,1.800vw,36px)/1.2 Nota,Pulito,Arial,sans-serif}
+.sotto i{white-space:nowrap}
+
+/* case study: tre riquadri, poi il dettaglio */
+.casi{height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr);gap:20px;padding:84px var(--g) 58px}
+.casi h2{margin:0;font:900 min(3.400vw,6.200svh)/1 Testo,Arial,sans-serif;letter-spacing:-.045em}
+.duo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;min-height:0}
+.caso{position:relative;overflow:hidden;background:var(--nero);text-align:left;cursor:pointer}
+.caso img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.62)}
+.caso:hover img,.caso:focus-visible img{filter:none}
+.caso .nom{position:absolute;left:14px;top:14px;font-size:min(1.150vw,3.200svh)}
+.caso .dat{position:absolute;left:14px;bottom:14px;display:grid;gap:5px;justify-items:start}
+.caso .bl{white-space:nowrap;max-width:none;font-size:min(1.050vw,3svh)}
+.caso .bl.enorme{font-size:min(4.900vw,16svh)}
+.caso .bl.mez{font-size:min(3.100vw,8.500svh);margin-top:8px}
+.caso .tasto{position:absolute;right:14px;top:14px;font-size:min(1.250vw,18px);padding:.5em .7em .6em;background:var(--carta);color:var(--nero)}
+.caso:hover .tasto{background:var(--dub)}
+.gra{position:absolute;right:14px;bottom:calc(22px + min(16vw,43svh));top:17%;width:40%;border-bottom:2px solid var(--carta);display:flex;align-items:flex-end;gap:6px}
+.gra i{position:relative;flex:1;background:var(--carta);font-style:normal}
+.gra .r{height:100%;background:var(--dub)}
+.gra b{position:absolute;left:0;right:0;bottom:100%;padding-bottom:6px;text-align:center;white-space:nowrap;font:500 min(1vw,20px)/1 Pulito,Arial,sans-serif;color:var(--carta)}
+.gra .r b{bottom:auto;top:10px;color:var(--nero)}
+.casi.vista .gra i{animation:cresce .375s steps(9) backwards}.casi.vista .gra .r{animation-delay:.35s}
+.dett{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--carta);color:var(--nero);overflow:hidden auto}
+.dett .chiudi{position:fixed;right:var(--g);top:22px;z-index:5;background:var(--nero);color:var(--carta);cursor:pointer;border:0}
+.dett .titolo{top:22px}
+.storia{min-height:100svh;display:grid;align-content:space-evenly;justify-items:start;padding:90px var(--g) 40px}
+.storia p{margin:0;display:grid;grid-template-columns:min(37vw,60svh) minmax(0,1fr);gap:var(--g);align-items:center;font:900 min(2.900vw,5.300svh)/1.080 Testo,Arial,sans-serif;letter-spacing:-.045em}
+.storia .bl.enorme{font-size:min(10.500vw,17svh);max-width:none;white-space:nowrap}
+.storia span{max-width:22em}
+@media (prefers-reduced-motion:reduce){.casi.vista .gra i{animation:none}}
+
+/* quanto vale: cinque barre e basta */
+.barre{grid-template-rows:auto minmax(0,1fr) auto;gap:22px;padding:84px 0 58px}
+.barre h2{margin:0 var(--g);font:900 min(4.700vw,8.500svh)/1 Testo,Arial,sans-serif;letter-spacing:-.05em}
+.barre .riga b,.barre .riga em,.barre .it b,.barre .it em{font-size:min(4.200vw,7.600svh)}
+.barre .nota{max-width:none}
+.barre .it b,.barre .it em{font-size:min(3.700vw,7.600svh)}
+
+/* perche' doppiare: la spiegazione prima del grafico */
+.paga{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:4svh;padding:100px var(--g) 84px}
+.paga h2{margin:0;padding:0;font:900 min(9.400vw,14.500svh)/.88 Inchiostro,Arial,sans-serif;letter-spacing:-.055em;word-spacing:.09em;margin-left:-.04em;text-wrap:balance}
+.motivi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
+.motivi h3{margin:0 0 .5em;font:900 min(3vw,5.600svh)/1 Testo,Arial,sans-serif;letter-spacing:-.045em;color:#C9211A}
+.motivi p{margin:0;font:400 clamp(22px,min(2.150vw,3.500svh),44px)/1.2 Libro,Georgia,serif}
+.paga .nota{margin:0}
+
+/* schermi stretti: i tre case study uno sotto l'altro */
+@media (max-width:760px){.casi{height:auto}.casi h2{font-size:34px}.duo{grid-template-columns:minmax(0,1fr)}.caso{height:min(118vw,74svh)}.caso .nom,.caso .bl{font-size:17px}.caso .bl.enorme{font-size:74px}.caso .bl.mez{font-size:44px}.gra{right:18px;bottom:0;top:22%;width:26%;border:0}.gra b{font-size:14px}.caso .tasto{font-size:16px}
+.girato .ling,.tappe{left:var(--g);right:var(--g);width:auto;max-width:none;overflow-x:auto;scrollbar-width:none;font-size:16px}.girato .ling{bottom:82px}.girato .ling button,.tappe button{flex:none;padding:10px 11px 12px}.tappe{bottom:24px}.d{bottom:148px}.fascia{bottom:140px}[data-d=fuori]:not(.fascia){bottom:calc(156px + 9svh)}.col2{height:calc(100svh - 440px);bottom:300px}.dett .titolo{max-width:calc(100vw - 2*var(--g) - 90px)}.girato .bl{font-size:18px;max-width:calc(100vw - 2*var(--g))}.girato .bl.enorme{font-size:92px;max-width:none}.girato [data-d=voce] .enorme{font-size:56px}.girato .elenco2 .bl{font-size:calc(38px*var(--k));max-width:none}.col2 b,.fascia b{font-size:14px}}
+/* il volto di chi parla resta scoperto */
+.girato video{object-position:var(--dove,50%) 50%}
+@media (min-width:761px){.elenco2.dx{left:auto;right:var(--g);justify-items:end;text-align:right}}
+@media (max-width:760px){.fascia div:last-child:not(.r){padding-inline:6px}.fascia div:last-child b{white-space:normal;line-height:1.05}}
+@media (max-width:760px){.caso .bl:not(.enorme):not(.mez){font-size:16px}.gra b{font-size:13px;letter-spacing:-.02em}}
+
+/* i commenti: il grazie in grande, gli altri in fila sotto */
+.dicono{display:grid;grid-template-rows:auto minmax(0,1fr);gap:2.500svh;padding:min(84px,11svh) var(--g) 66px}
+.dicono h2{font:900 min(3.400vw,6.200svh)/1 Testo,Arial,sans-serif;letter-spacing:-.05em}
+.voci{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto;gap:3svh 16px;align-items:start}
+.voce{display:grid;gap:12px;justify-items:start;color:inherit;text-decoration:none}
+.voce.prima{grid-column:1/-1;align-self:center}
+.dice{display:grid;justify-items:start;gap:5px}
+.dice .bl{white-space:nowrap;max-width:none;font-size:min(1.620vw,3.600svh)}
+.voce.prima{grid-template-columns:auto minmax(0,1fr);gap:var(--g);justify-items:start;align-items:end;width:100%}
+.voce.prima small{max-width:16em;padding-bottom:.6em;font-size:clamp(20px,1.750vw,32px)}
+.prima .dice .bl{font:900 min(4.700vw,7svh)/.95 Testo,Arial,sans-serif;letter-spacing:-.055em;padding:.06em .2em .14em}
+.prima .dice .bl:nth-child(-n+2){font:900 min(9vw,13.400svh)/.8 Inchiostro,Arial,sans-serif;letter-spacing:-.055em;padding:.1em .12em .14em .08em}
+.prima .dice .bl:nth-child(2){margin-left:var(--u)}.prima .dice .bl:nth-child(3){margin-left:calc(var(--u)*3)}.prima .dice .bl:nth-child(4){margin-left:calc(var(--u)*4)}
+.voce small{display:grid;gap:4px;font:400 20px/1.2 Libro,Georgia,serif}.voce small i{font-style:normal}.voce small span{opacity:.68}
+.voce:hover .bl,.voce:focus-visible .bl{background:var(--dub);color:var(--nero)}.voce.prima:hover .bl,.voce.prima:focus-visible .bl{background:var(--nero);color:var(--carta)}
+.dicono.vista .bl{animation:posa .2s steps(5) calc(var(--i)*.12s) backwards}
+@media (prefers-reduced-motion:reduce){.dicono.vista .bl{animation:none}}
+@media (max-width:760px){.voce.prima{grid-template-columns:minmax(0,1fr);gap:12px}.voce.prima small{font-size:17px;padding:0;max-width:none}.voci{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:34px}.dicono{gap:28px;padding-bottom:90px}.dicono h2{font-size:34px}.dice .bl{font-size:min(25px,6.200vw)}.prima .dice .bl{font-size:10.500vw}.prima .dice .bl:nth-child(-n+2){font-size:15.500vw}.prima .dice .bl:nth-child(n){margin-left:0}}
+
+/* le spiegazioni accanto ai numeri si leggono nel serif */
+.storia span{font:400 min(3.300vw,6svh)/1.1 Libro,Georgia,serif;letter-spacing:0}
+.dett{background-image:url(img/grana.png);background-size:256px}
+.voce:not(.prima):hover .bl,.voce:not(.prima):focus-visible .bl,.voce.prima:hover .bl,.voce.prima:focus-visible .bl{background:var(--dub);color:var(--nero)}

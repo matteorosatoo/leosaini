@@ -1,0 +1,52 @@
+/* prod: blu all'inizio e alla fine, in mezzo i video sul chiaro */
+body.prod{--dub:#4078FF}
+.prod main{background:var(--carta)}
+.nome i,.riga,.nome{transition:none}
+
+/* 1. le lettere sono finestre sui video */
+.guarda{height:100svh;background:var(--nero)}
+.guarda video{position:absolute;inset:0;visibility:hidden}
+.guarda svg{position:absolute;inset:0;width:100%;height:100%}
+.guarda text{font:900 100px Inchiostro,Arial,sans-serif;letter-spacing:-.055em}
+
+/* 2 e 3. come e' fatto: la parola grande sul video, sotto una riga in serif */
+.blender,.ia{height:220svh}
+.blender video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+.blender canvas,.ia video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ia .fermo{background:var(--nero)}
+.prod .d{bottom:72px;gap:1.600svh}
+.d p{font:900 min(13vw,25svh)/.8 Inchiostro,Arial,sans-serif;letter-spacing:-.055em;word-spacing:.08em;margin-left:-.04em}
+.d i{font:400 min(3vw,5.400svh)/1 Libro,Georgia,serif}
+.blender .d:not(:first-of-type) p{font-size:min(19vw,33svh)}
+.blender .d:first-of-type i{text-shadow:0 0 5px var(--carta),0 0 5px var(--carta),0 0 9px var(--carta),0 0 9px var(--carta)}
+.ia .d{color:var(--carta);text-shadow:0 0 34px rgba(20,20,20,.5)}
+.ia .d i{text-shadow:0 0 16px rgba(20,20,20,.9),0 0 3px rgba(20,20,20,.6)}
+/* scatti di cinque fotogrammi, la riga mezzo battito dopo */
+.d.c p{animation:scatto .21s steps(5) backwards}.d.c i{animation:scatto .21s steps(5) .5s backwards}
+@keyframes scatto{from{transform:translateY(60%);opacity:0}1%{opacity:1}}
+
+/* 4. gli esempi: ogni riga e' giustificata, la larghezza segue il rapporto del video e l'altezza viene uguale */
+.fila{display:grid;gap:min(30px,3.200svh);padding:72px var(--g)}
+.pari{display:flex;gap:16px}
+.pari figure{flex:var(--r) 1 0;margin:0}
+.film{position:relative;aspect-ratio:var(--r)}
+.solo .film{width:100%;max-height:72svh}
+[data-audio] .film{cursor:pointer}
+.fila figcaption{display:flex;align-items:baseline;width:max-content;gap:.32em;padding-top:12px;white-space:nowrap;font-size:min(3.200vw,5.800svh)}
+.fila .alto figcaption{display:grid;gap:.1em}
+.fila b{font:900 1em/1 Inchiostro,Arial,sans-serif;letter-spacing:-.055em;word-spacing:.08em;margin-left:-.03em}
+.fila i{font:400 .72em/1 Libro,Georgia,serif}
+/* il suono: il simbolo; muto = riga spessa */
+.suono{position:absolute;right:14px;bottom:14px;width:34px;color:var(--carta);filter:drop-shadow(0 0 2px rgba(20,20,20,.8)) drop-shadow(0 0 5px rgba(20,20,20,.7))}
+.suono svg{display:block;width:100%;overflow:visible}
+.suono[aria-pressed=false] .onde,.suono[aria-pressed=true] .muta{display:none}
+.suono[aria-pressed=false] .cassa{transform:translateX(12px)}
+
+/* contattaci a cavallo di due video resta chiaro */
+.sufilm .contatti.contatti{color:var(--carta);text-shadow:0 0 4px var(--nero),0 0 10px var(--nero)}
+
+/* 5. la cinepresa gira dietro alla frase */
+.prod .fine{justify-content:center;padding-block:64px}
+.fine .fit{position:relative;z-index:1}
+.fondale{right:calc(var(--g)*1.2);top:72px;width:56svh;height:calc(100svh - 72px)}
+@media (prefers-reduced-motion:reduce){.d.c p,.d.c i{animation:none}}

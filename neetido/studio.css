@@ -1,0 +1,44 @@
+/* lo studio: foglio chiaro, la frase colorata dalle luci, le quattro parti, la domanda */
+@font-face{font-family:Inchiostro;src:url(font/neetido-inchiostro.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Sincero;src:url(font/Sincero-Medio.woff2) format("woff2");font-display:swap}
+.studio{position:relative;background:var(--carta)}
+.studio h2,.studio p{margin:0}
+.ink{font:900 min(9vw,17svh)/.86 Inchiostro,Arial,sans-serif;letter-spacing:-.055em;word-spacing:.08em}
+
+/* il nome in alto diventa neetidostudio solo qui */
+.nome .st{display:none;font-family:Chiaro,Testo,sans-serif;font-weight:300}
+.instudio .nome .st{display:inline}
+
+.luce{position:absolute;left:0;top:0;border-radius:50%;mix-blend-mode:multiply;will-change:transform}
+.luce.r{background:var(--dub)}.luce.v{background:var(--web)}.luce.b{background:var(--prod)}
+
+/* la frase: la scritta si colora dove passano le luci */
+.lim{position:relative;height:100svh;overflow:hidden;isolation:isolate;background:var(--carta)}
+.lim .fr{position:absolute;left:var(--g);bottom:9svh;margin:0;font:300 min(11vw,20svh)/.95 Chiaro,Arial,sans-serif;letter-spacing:-.05em}
+.lim .fr b{font:900 1.38em/.85 Inchiostro,Arial,sans-serif;letter-spacing:-.055em}
+.lim .fioca{color:#c9c5bc}
+.buio,.maschera{position:absolute;inset:0;background:#fff}
+.buio{isolation:isolate;mix-blend-mode:multiply}
+.maschera{color:#000;mix-blend-mode:screen}
+
+/* cosa fa lo studio, fermo: leggero = chi parla con lo studio, pesante = quello che facciamo, serif = la spiegazione */
+.quattro{position:relative;height:100svh;min-height:600px;background:var(--carta);padding:max(84px,12svh) var(--g) 84px;display:flex;flex-direction:column;justify-content:space-between}
+.quattro h2{font:900 min(7.9vw,16svh)/.98 Inchiostro,Arial,sans-serif;letter-spacing:-.055em;word-spacing:.06em;white-space:nowrap}
+.studio .quattro h2{margin-left:-.03em}
+.quattro h2 span{display:block;font-family:Chiaro,Arial,sans-serif;font-weight:300}
+.quattro canvas{position:absolute;right:var(--g);top:max(84px,12svh);width:min(15.5vw,24svh);aspect-ratio:1/.78}
+.quattro dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*.35)}
+.quattro dl div{border-top:2px solid var(--nero);padding-top:2.4svh}
+.quattro dt{font:900 min(3.9vw,7.2svh)/1 Testo,Arial,sans-serif;letter-spacing:-.045em;margin-bottom:.5em;white-space:nowrap}
+.quattro dd{margin:0;font:400 clamp(21px,min(2.15vw,3.8svh),46px)/1.17 Libro,Georgia,serif;min-height:4.7em;text-wrap:pretty}
+.quattro a{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.14em}
+.quattro a:hover{text-decoration-thickness:.1em}
+
+.chiede{position:relative;height:100svh;overflow:hidden;background:var(--carta);color:var(--nero)}
+.chiede .fondale{right:var(--g);top:10svh;width:min(32vw,52svh);height:min(28vw,45svh)}
+.chiede .ink{position:absolute;left:var(--g);bottom:84px;font-size:min(14vw,27svh)}
+@media(max-width:700px){.ink{font-size:13vw}}
+
+/* la firma in fondo: ideas to see. */
+.payoff{position:absolute;right:var(--g);bottom:84px;width:min(22vw,44svh);overflow:visible;color:var(--nero)}
+@media(max-width:700px){.payoff{top:90px;bottom:auto;left:var(--g);right:auto;width:60vw}}

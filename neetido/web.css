@@ -1,0 +1,56 @@
+/* web: stessa struttura di dub, cambia la luce */
+.web .gig{margin:0;margin-left:-.03em;line-height:.88}
+/* apertura: il codice a mano scorre su tutto lo schermo, la frase gli sta sopra */
+#binario{position:absolute;inset:0;width:100%;height:100%}
+
+/* pagine da leggere, come nel documento di Leo: titolo grosso, sotto si legge in serif, un filo tra una voce e l'altra. il corpo del serif non scende mai sotto i 23px */
+.web{--legge:clamp(23px,min(2.05vw,3.5svh),44px)}
+.parti h2,.passi h2{margin:0 0 0 -.04em;font:900 min(8.7vw,16svh)/.9 Inchiostro,Arial,sans-serif;letter-spacing:-.055em;word-spacing:.09em;white-space:nowrap}
+.idea p,.parti p,.parti dd,.passi p{margin:0;font:400 var(--legge)/1.2 Libro,Georgia,serif;text-wrap:pretty}
+
+.idea{height:100svh;padding:84px var(--g) 74px;display:flex;flex-direction:column;justify-content:center}
+.idea .fit{line-height:.88}
+.idea span{color:var(--web-ink)}
+.idea p{position:absolute;right:var(--g);bottom:calc(74px + 3svh);width:calc(var(--u)*5.5);font-size:clamp(26px,min(2.5vw,4.3svh),52px);line-height:1.16}
+
+.parti{height:100svh;padding:84px var(--g) 74px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:4.5svh}
+.parti header p{margin-top:1.8svh;font-size:clamp(26px,min(2.5vw,4.3svh),52px)}
+.treparti{margin:0;display:grid;grid-auto-rows:minmax(0,1fr)}
+.treparti div{display:grid;grid-template-columns:calc(var(--u)*5) minmax(0,1fr);align-items:center;border-top:2px solid var(--nero)}
+.treparti dt{font:900 min(5.6vw,10.4svh)/1 Inchiostro,Arial,sans-serif;letter-spacing:-.055em;padding-bottom:.08em}
+.treparti dd{margin:0;max-width:24em;font-size:clamp(23px,min(2.3vw,3.7svh),48px)}
+
+/* come lavoriamo: quattro colonne, il numero a mano */
+.passi h2{font-size:min(12.6vw,25svh)}
+.passi{height:100svh;padding:84px var(--g) 74px;background:var(--dub);display:flex;flex-direction:column;justify-content:space-between}
+.passi ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*.4);counter-reset:n}
+.passi li{counter-increment:n;border-top:2px solid var(--nero);padding-top:2.4svh}
+.passi li::before{content:counter(n);display:block;font:400 min(8vw,13svh)/1 Sincero,cursive;margin-bottom:4svh}
+.passi h3{margin:0 0 .45em;font:900 min(3vw,5.6svh)/1 Testo,Arial,sans-serif;letter-spacing:-.045em}
+.passi p{min-height:3.6em;font-size:clamp(23px,min(2.2vw,3.9svh),46px);line-height:1.16}
+
+/* perche' serve: titolo, tre motivi e due barre in una schermata */
+.web .paga{height:100svh;gap:4.2svh;padding:84px var(--g) 56px}
+.web .paga>h2{font-size:min(8.7vw,16.5svh);white-space:nowrap}
+.web .motivi h3{margin-bottom:.3em;color:var(--web-ink)}
+.web .motivi p{font-size:var(--legge);line-height:1.2;text-wrap:pretty}
+.web .barre{flex:1;min-height:0;height:auto;gap:1.8svh;margin:1.6svh calc(var(--g)*-1) 0;padding:0}
+.web .barre h2{margin:0 var(--g);font:900 min(3.7vw,6svh)/1 Testo,Arial,sans-serif;letter-spacing:-.05em}
+.barre .riga,.barre .riga.r{position:relative;isolation:isolate;background:none;padding-right:4vw}
+.barre .riga u{position:absolute;z-index:-1;inset:0 0 0 -160px;background:var(--nero)}
+.barre .riga.r u{background:var(--dub)}
+.web .barre .nota{margin-left:var(--g)}
+.web .barre .riga b{font-size:min(3.9vw,6.8svh)}
+.web .barre .riga em{font:900 min(7vw,11svh)/.8 Inchiostro,Arial,sans-serif;letter-spacing:-.055em}
+/* la barra del 13% e' corta: le scritte stanno fuori, alla sua destra */
+.barre .riga.r.corta{justify-content:flex-start;gap:.25em;padding:0;color:var(--nero);overflow:visible}
+.corta em{order:1;flex:none;margin-left:calc(100% + 2.4vw)}.corta b{order:2;flex:none}
+.web .barre:not(.vista) .riga{width:4%}
+
+/* chiusura */
+.fine .fit{position:relative;z-index:1;line-height:.88}
+.fondale{right:-2vw;top:8svh;width:min(48vw,80svh);height:min(48vw,80svh)}
+.attorno{position:relative;z-index:1;margin:0 0 24px;font:400 clamp(24px,2.4vw,46px)/1.1 Libro,Georgia,serif}
+.attorno a{margin-left:.8em;font:900 .86em/1 Testo,Arial,sans-serif;letter-spacing:-.045em;text-decoration:none}
+.attorno a span{color:var(--prod)}.attorno a .st{color:inherit;font-family:Chiaro,Testo,sans-serif;font-weight:300}
+.attorno a:hover{text-decoration:underline;text-underline-offset:.2em}
