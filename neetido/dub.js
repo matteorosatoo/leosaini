@@ -158,7 +158,7 @@ function riempie(l) {
   gig.innerHTML = righe.map(r => r.map(i => w[i]).join(senza ? '' : ' ')).join('<br>'); gig.style.fontSize = corpo + 'px';
 }
 const avanti = () => { passi++; if (passi >= KF.length) { passi = -1; frase(SITO); } else frase(KF[passi]); };
-const daSola = () => { clearInterval(giro); if (!calmo) giro = setInterval(() => { if (scrollY < H * .8 && !document.hidden) avanti(); }, 2200); }; // gira da sola ogni due secondi
+const daSola = () => { clearInterval(giro); if (!calmo) giro = setInterval(() => { if (scrollY < H * .8 && !document.hidden) avanti(); }, 1000); }; // gira da sola, una lingua al secondo
 const casa = () => { clearTimeout(torna); passi = -1; strada = 0; dove = null; if (qf !== SITO) frase(SITO); daSola(); }; // toccata e lasciata: torna alla lingua di casa e riparte
 const tocca = ms => { clearInterval(giro); clearTimeout(torna); torna = setTimeout(casa, ms); };
 $('.cambia').addEventListener('pointermove', e => {
