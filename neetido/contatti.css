@@ -17,7 +17,9 @@
 .chi::backdrop{background:var(--carta)}
 .chi h2,.chi h3,.chi p,.chi figure{margin:0}
 .chi .foglio{position:relative;min-height:100%;display:grid;grid-template-columns:7fr 5fr;column-gap:calc(var(--u)*.6);align-items:end;padding:max(96px,12svh) var(--g) 58px}
-.chi .chiudi{position:fixed;z-index:2;right:var(--g);top:10px}
+/* il logo in alto a sinistra, come nelle altre sezioni: riporta indietro. --team = il crema di "team" */
+.chi .foglio .nome{--team:#F2DFB3;position:fixed;z-index:2;left:var(--g);top:8px;margin:0;padding:6px 0 10px;border:0;background:none;color:var(--nero);font:900 clamp(27px,2.300vw,38px)/1 Testo,Arial,sans-serif;letter-spacing:-.045em;cursor:pointer}
+dialog.chi .foglio .nome i{font-style:normal;color:var(--team)}
 .chi h2{font:900 min(8.6vw,17svh)/.86 Inchiostro,Arial,sans-serif;letter-spacing:-.055em;word-spacing:.08em;margin-left:-.04em;white-space:nowrap}
 .chi .vie{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;margin-top:6svh}
 .chi .vie .tasto{font:900 clamp(26px,2.5vw,46px)/1 Testo,Arial,sans-serif;letter-spacing:-.04em;padding:.62em 1.15em .74em;background:var(--nero);color:var(--carta)}
@@ -34,7 +36,7 @@
 .clienti{bottom:calc(22px + env(safe-area-inset-bottom,0px))}.clienti ul{animation-duration:55s}.clienti li{padding-right:44px}.clienti img{height:calc(var(--h)*.86px)}
 .contatti.lingua{padding:0 var(--g) 0 24px}
 .chi .foglio{grid-template-columns:1fr;align-content:start;row-gap:min(5svh,44px);padding:calc(78px + env(safe-area-inset-top,0px)) 20px calc(44px + env(safe-area-inset-bottom,0px))}
-.chi .chiudi{position:absolute;right:20px;top:calc(12px + env(safe-area-inset-top,0px))}
+.chi .foglio .nome{position:absolute;top:calc(6px + env(safe-area-inset-top,0px));font-size:clamp(25px,6.9vw,34px);padding:9px 0 11px}
 .chi h2{font-size:15.6vw}
 .chi .vie{margin-top:24px;gap:10px 18px}.chi .vie .tasto{font-size:27px}.chi .vie p{font-size:min(6vw,25px)}.chi .vie p a{padding:5px 0}
 .chi .noi h3{font-size:36px}
