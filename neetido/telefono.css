@@ -7,7 +7,7 @@ a,button{touch-action:manipulation}
 .testa{padding:calc(6px + var(--sopra)) var(--g) 4px;transition:transform .21s steps(5)}
 .testa.via{transform:translateY(-110%)}
 .testa.piena{background:var(--fondo-testa,var(--carta))}
-.testa .nome{font-size:clamp(25px,6.9vw,34px);padding:9px 0 11px}
+.testa .nome{font-size:clamp(20px,5.52vw,27.2px);padding:calc(9px + .125em) 0 calc(11px + .125em)}
 .testa .riga{font-size:clamp(19px,5.1vw,26px);padding:9px 0 9px 12px}
 
 /* contattaci: stesso posto, un alone del colore che ha sotto lo stacca dalle scritte che passano */
