@@ -5,7 +5,7 @@ document.body.insertAdjacentHTML('beforeend', `<dialog class="chi" aria-label="c
   <div><h2>raccontaci<br>la tua idea.</h2>
     <div class="vie"><a class="tasto" href="${WA}" target="_blank" rel="noopener">whatsapp</a><p><a href="tel:+393703374793">+39 370 337 4793</a><br><a href="mailto:info@neetido.com">info@neetido.com</a></p></div></div>
   <div class="noi"><h3>chi siamo.</h3>
-    <div class="volti"><figure><img src="img/leo.jpg" alt="Leo" loading="lazy" data-sasso=".34"><figcaption><b>leo</b>fondatore</figcaption></figure><figure><img src="img/matteo.jpg" alt="Matteo" loading="lazy" data-sasso=".34"><figcaption><b>matteo</b>co-fondatore</figcaption></figure></div>
+    <div class="volti"><figure><img src="img/leo.jpg" alt="Leo" loading="lazy"><figcaption><b>leo</b>fondatore</figcaption></figure><figure><img src="img/matteo-colore.jpg" alt="Matteo" loading="lazy"><figcaption><b>matteo</b>co-fondatore</figcaption></figure></div>
     <p>Studiamo design del prodotto al Politecnico di Milano. Uniamo creatività e tecnica, e mettiamo le mani su ogni parte del lavoro.</p></div>
 </div></dialog>`);
 const d = document.querySelector('.chi'), html = document.documentElement; let y = 0;
