@@ -8,7 +8,8 @@ const suona = v => { if (!calmo) v.play().catch(() => {}); };
 LEO.entra('bobina', '#4078FF');
 function misure() {
   W = document.documentElement.clientWidth; H = innerHeight;
-  $$('.fit').forEach(e => { const g = parseFloat(getComputedStyle(e.closest('section')).paddingLeft); e.style.cssText = 'font-size:100px;width:max-content'; e.style.cssText = `font-size:${Math.min(100 * (W - 2 * g) / e.offsetWidth, H * .62 / 1.6)}px;width:max-content;margin-left:-.04em`; });
+  $$('.fit').forEach(e => { const g = parseFloat(getComputedStyle(e.closest('section')).paddingLeft), c = $('.fondale', e.closest('section')), di = c && getComputedStyle(c).position === 'absolute'; /* di fianco alla cinepresa la scritta ne tocca solo il bordo */
+    const largo = di ? Math.min(W - 2 * g, c.offsetLeft + c.offsetWidth * .08 - g) : W - 2 * g; e.style.cssText = 'font-size:100px;width:max-content'; e.style.cssText = `font-size:${Math.min(100 * largo / e.offsetWidth, H * .62 / 1.6)}px;width:max-content;margin-left:-.04em`; });
   /* telefono: ogni frase prende tutta la larghezza */
   if (TEL) $$('.d p').forEach(e => { e.style.fontSize = '100px'; e.style.width = 'max-content'; const w = e.offsetWidth; e.style.fontSize = Math.min(98 * (W - 40) / w, H * .24) + 'px'; });
 }
