@@ -2,7 +2,7 @@
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tra = (v, a, b) => Math.max(0, Math.min(1, (v - a) / (b - a))), cima = e => e.getBoundingClientRect().top + scrollY;
-const nome = $('.testa .nome'), ini = $('i', nome), rigat = $('.testa .riga');
+const nome = $('.testa .nome'), ini = $('i', nome);
 let W, H;
 const suona = v => { if (!calmo) v.play().catch(() => {}); };
 LEO.entra('bobina', '#4078FF');
@@ -110,24 +110,24 @@ const luce = c => .3 * c[0] + .59 * c[1] + .11 * c[2];
 const inchiostro = (c, e) => !c ? '' : luce(c) > (e.style.color === NERO ? 105 : 140) ? NERO : CARTA;
 function testata() {
   if (TEL) return testataTel();
-  document.body.classList.toggle('rossa', $$('[data-piena]').some(e => (r => r.top <= 34 && r.bottom > 34)(e.getBoundingClientRect()))); LEO.scrivi();
-  const qn = nome.getBoundingClientRect(), qr = rigat.getBoundingClientRect(), a = sotto(qn), l = a && luce(a); nome.style.color = inchiostro(a, nome); rigat.style.color = inchiostro(sotto(qr), rigat);
+  document.body.classList.toggle('rossa', $$('[data-piena]').some(e => (r => r.top <= 34 && r.bottom > 34)(e.getBoundingClientRect())));
+  const qn = nome.getBoundingClientRect(), a = sotto(qn), l = a && luce(a); nome.style.color = inchiostro(a, nome);
   /* sulle mezze tinte e sul blu prod sparirebbe: prende il colore del nome */
   ini.style.color = a && ((l > 70 && l < 165) || (a[2] - a[0] > 45 && a[2] > 90)) ? nome.style.color : '';
   /* i nomi dei video non passano sotto le scritte fisse */
-  const fisse = [qn, qr, $('.contatti').getBoundingClientRect()]; document.body.classList.toggle('sufilm', film.some(f => f.su && dentro(fisse[2], f.e.getBoundingClientRect()))); nomi.forEach(n => { const r = n.getBoundingClientRect(); n.style.visibility = r.bottom > 0 && r.top < H && fisse.some(q => dentro(q, r)) ? 'hidden' : ''; });
+  const fisse = [qn, $('.contatti').getBoundingClientRect()]; document.body.classList.toggle('sufilm', film.some(f => f.su && dentro(fisse[1], f.e.getBoundingClientRect()))); nomi.forEach(n => { const r = n.getBoundingClientRect(); n.style.visibility = r.bottom > 0 && r.top < H && fisse.some(q => dentro(q, r)) ? 'hidden' : ''; });
 }
 /* telefono: si guarda il video solo se la testata si vede e non ha il suo fondo; i nomi dei video non si nascondono mai */
 const testa = nome.parentNode;
 function testataTel() {
-  document.body.classList.toggle('rossa', $$('[data-piena]').some(e => (r => r.top <= 34 && r.bottom > 34)(e.getBoundingClientRect()))); LEO.scrivi();
+  document.body.classList.toggle('rossa', $$('[data-piena]').some(e => (r => r.top <= 34 && r.bottom > 34)(e.getBoundingClientRect())));
   const qc = $('.contatti').getBoundingClientRect(); document.body.classList.toggle('sufilm', film.some(f => f.su && dentro(qc, f.e.getBoundingClientRect())));
   /* quando una parte fissa si sgancia e sale, la testata le lascia il posto; sopra i filmati contattaci non ha bisogno del suo alone */
   const rb = bl.getBoundingClientRect(), ri = ia.getBoundingClientRect(), qy = qc.top + 24, b = document.body.classList;
   b.toggle('cede', [rb, ri].some(r => r.bottom < H - 24 && r.bottom > 20)); b.toggle('nudo', (rb.top < qy && rb.bottom > qy) || (ri.top < qy && ri.bottom > qy));
   if (testa.classList.contains('via')) return; const libera = !testa.classList.contains('piena'), a = libera && sotto(nome.getBoundingClientRect()), l = a && luce(a);
-  nome.style.color = inchiostro(a, nome); rigat.style.color = inchiostro(libera && sotto(rigat.getBoundingClientRect()), rigat); ini.style.color = a && ((l > 70 && l < 165) || (a[2] - a[0] > 45 && a[2] > 90)) ? nome.style.color : '';
-  if (W > H && libera && rb.top <= 34 && rb.bottom > 34 && bl.hasAttribute('data-piena')) nome.style.color = rigat.style.color = CARTA; // di lato le lettere nere arrivano fin sotto alla testata
+  nome.style.color = inchiostro(a, nome); ini.style.color = a && ((l > 70 && l < 165) || (a[2] - a[0] > 45 && a[2] > 90)) ? nome.style.color : '';
+  if (W > H && libera && rb.top <= 34 && rb.bottom > 34 && bl.hasAttribute('data-piena')) nome.style.color = CARTA; // di lato le lettere nere arrivano fin sotto alla testata
 }
 setInterval(() => { if (!document.hidden) testata(); }, TEL ? 300 : 110);
 

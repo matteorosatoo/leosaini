@@ -43,9 +43,9 @@ u[data-sagoma]{position:absolute;inset:0;text-decoration:none}
 .voce:hover .nuvola,.voce:focus-visible .nuvola{fill:var(--dub)}
 .dicono.vista .bl,.dicono.vista .nuvola path{animation:spunta .21s steps(5) calc(var(--i)*.12s) backwards}
 .voce small{text-wrap:balance}
-.voce small span{opacity:1}
-.voce small b{font:900 min(1.900vw,3.400svh)/1.1 Testo,Arial,sans-serif;letter-spacing:-.04em}
-.voce.prima small b{font-size:min(2.300vw,4.300svh);white-space:nowrap}
+.voce small span{opacity:1;font-size:min(1.250vw,2.200svh)}
+.voce small b{font:900 min(1.600vw,2.900svh)/1.1 Testo,Arial,sans-serif;letter-spacing:-.04em;margin-top:.2em}
+.voce.prima small b{font-size:min(2vw,3.700svh)}
 
 /* la chiusura: il mondo gira dietro la frase */
 .fine .fit{position:relative;z-index:1}

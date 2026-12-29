@@ -26,7 +26,7 @@ function rotella(x, cx, cy, r, o = {}) {
   const col = o.colore || NERO, t = o.gira == null ? k() : Math.floor(o.gira), n = 12, da = o.dentro == null ? .38 : o.dentro;
   for (let i = 0; i < n; i++) { const a = (i + t) / n * 2 * PI - PI / 2, g = i / (n - 1), w = r * (.07 + .1 * g) * (o.peso || 1), fine = r * (.72 + .26 * g) - w / 2; riga(x, retta([cx + r * da * Math.cos(a), cy + r * da * Math.sin(a)], [cx + fine * Math.cos(a), cy + fine * Math.sin(a)], 4), r / 100, 30 + i, w, col); }
 }
-/* il mondo che gira. r = raggio; fili = colore dei fili che collegano le citta' (null = senza) */
+/* il mondo che gira. r = raggio; fili = colore dei fili che collegano le citta' (null = senza); filo = quanto sono spessi (1 = normale) */
 const CITTA = [[45.5, 9.2], [40.7, -74], [30.3, -97.7], [-23.5, -46.6], [51.5, 0], [6.5, 3.4], [33.6, -7.6], [28.6, 77.2], [35.7, 139.7], [-33.9, 151.2], [55.7, 37.6], [-1.3, 36.8]];
 function mondo(x, cx, cy, r, o = {}) {
   const col = o.colore || NERO, w = (o.peso || 1) * r * .055, g = (o.gira == null ? k() * 3 : o.gira), passo = o.passo || 30, s = r / 100, incl = .32;
@@ -37,7 +37,7 @@ function mondo(x, cx, cy, r, o = {}) {
   for (let i = -180; i < 180; i += passo) linea(Array.from({ length: 29 }, (_, j) => pr(-84 + j * 6, i)), 200 + i);
   riga(x, giro(cx, cy, r, 34), s, 3, w, col, { chiusa: true });
   if (o.fili) CITTA.forEach((c, i) => { if (!i) return; const A = pr(...CITTA[(i * 5) % CITTA.length]), B = pr(...c); if (A[2] < .1 || B[2] < .1 || A[0] === B[0]) return; const mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2, d = Math.hypot(A[0] - B[0], A[1] - B[1]), vx = mx - cx, vy = my - cy, v = Math.hypot(vx, vy) || 1, C = [mx + vx / v * d * .3, my + vy / v * d * .3 - d * .1];
-    riga(x, Array.from({ length: 13 }, (_, j) => { const t = j / 12, a = (1 - t) ** 2, b = 2 * t * (1 - t), e = t * t; return [a * A[0] + b * C[0] + e * B[0], a * A[1] + b * C[1] + e * B[1]]; }), s, 400 + i, w * 1.05, o.fili); [A, B].forEach((q, j) => pieno(x, giro(q[0], q[1], r * .055, 10), s * .4, 450 + i * 2 + j, o.fili)); });
+    riga(x, Array.from({ length: 13 }, (_, j) => { const t = j / 12, a = (1 - t) ** 2, b = 2 * t * (1 - t), e = t * t; return [a * A[0] + b * C[0] + e * B[0], a * A[1] + b * C[1] + e * B[1]]; }), s, 400 + i, w * 1.05 * (o.filo || 1), o.fili); [A, B].forEach((q, j) => pieno(x, giro(q[0], q[1], r * .055, 10), s * .4, 450 + i * 2 + j, o.fili)); });
 }
 /* la bobina: r = raggio */
 function bobina(x, cx, cy, r, o = {}) {
@@ -79,14 +79,14 @@ function occhio(x, cx, cy, a, o = {}) {
 /* lo sbattere: a meta', chiuso, a meta', ogni sette secondi circa. d sfasa un occhio dall'altro */
 const sbatte = (d = 0) => { const t = (k() + d) % 58; return t === 52 || t === 53 ? 0 : t === 51 || t === 54 ? .45 : 1; };
 
-/* i canvas nella pagina. attributi: data-segno, data-colore, data-bianco, data-fili, data-pupilla, data-peso; l'occhio segue il mouse */
+/* i canvas nella pagina. attributi: data-segno, data-colore, data-bianco, data-fili, data-filo, data-pupilla, data-peso; l'occhio segue il mouse */
 const topo = { x: 0, y: 0 }, vivi = []; addEventListener('pointermove', e => { topo.x = e.clientX; topo.y = e.clientY; topo.c = 1; });
 const verso = (px, py) => { if (!topo.c) return [[0, 0], [-.6, 0], [.6, .1], [0, 0]][Math.floor(k() / 16) % 4]; const dx = topo.x - px, dy = topo.y - py, d = Math.hypot(dx, dy) || 1, q = Math.min(1, d / 260); return [dx / d * q, dy / d * q]; };
 function disegna(c) {
   const d = Math.min(2, devicePixelRatio || 1), W = c.clientWidth, H = c.clientHeight, x = c.getContext('2d'), z = c.dataset; if (!W || !H) return; if (c.width !== Math.round(W * d) || c.height !== Math.round(H * d)) { c.width = Math.round(W * d); c.height = Math.round(H * d); }
   x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H); const col = z.colore || getComputedStyle(c).color, o = { colore: col, peso: +z.peso || 1 };
   if (z.segno === 'occhio') { const a = Math.min(W * .47, H * .56), q = c.getBoundingClientRect(); occhio(x, W / 2, H * .57, a, { ...o, bianco: z.bianco === 'no' ? null : z.bianco || CARTA, pupilla: z.pupilla, apre: sbatte(vivi.indexOf(c) * 9), guarda: verso(q.left + W / 2, q.top + H / 2) }); }
-  if (z.segno === 'mondo') mondo(x, W / 2, H / 2, Math.min(W, H) * .46, { ...o, fili: z.fili || null, fondo: z.fondo });
+  if (z.segno === 'mondo') mondo(x, W / 2, H / 2, Math.min(W, H) * .46, { ...o, fili: z.fili || null, filo: +z.filo || 1, fondo: z.fondo });
   if (z.segno === 'rotella') rotella(x, W / 2, H / 2, Math.min(W, H) * .48, o);
   if (z.segno === 'bobina') bobina(x, W / 2, H / 2, Math.min(W, H) * .45, { ...o, buchi: 5, pieni: true });
   if (z.segno === 'cinepresa') { const s = Math.min(W / 3.2, H / 5); cinepresa(x, W / 2 - s * .2, s * 1.95, s, { ...o, lunghe: (H - s * 2.1) / s, verso: +z.verso || 1 }); }

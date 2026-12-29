@@ -3,12 +3,11 @@
 html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 a,button{touch-action:manipulation}
 
-/* testata: nome a sinistra, riga in serif a destra, sulla stessa linea */
+/* testata: solo il nome a sinistra */
 .testa{padding:calc(6px + var(--sopra)) var(--g) 4px;transition:transform .21s steps(5)}
 .testa.via{transform:translateY(-110%)}
 .testa.piena{background:var(--fondo-testa,var(--carta))}
 .testa .nome{font-size:clamp(20px,5.52vw,27.2px);padding:calc(9px + .125em) 0 calc(11px + .125em)}
-.testa .riga{font-size:clamp(19px,5.1vw,26px);padding:9px 0 9px 12px}
 
 /* contattaci: stesso posto, un alone del colore che ha sotto lo stacca dalle scritte che passano */
 .contatti{bottom:calc(4px + var(--sotto));min-height:48px;padding:0 24px;font-size:21px}

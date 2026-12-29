@@ -108,7 +108,7 @@
 .voce.prima .dice .bl:nth-of-type(n){margin-left:0;padding:.12em 5vw .22em;font:900 min(9.6vw,64px)/1 Testo,Arial,sans-serif}
 .voce.prima .dice .bl:nth-of-type(-n+2){padding:.13em 5vw .19em;font:900 min(14.8vw,108px)/.8 Inchiostro,Arial,sans-serif}
 .voce small,.voce.prima small{max-width:none;padding:0;gap:3px;font-size:var(--legge);line-height:1.12}
-.voce small b,.voce.prima small b{font-size:clamp(18px,5.3vw,32px);white-space:nowrap}
+.voce small b,.voce.prima small b{font-size:clamp(18px,5.3vw,32px)}.voce small span{font-size:17px}
 .voce:hover .bl.bl.bl{color:var(--carta)}.voce:hover .nuvola{fill:var(--nero)}
 .voce:active .bl.bl.bl{color:var(--nero)}.voce:active .nuvola{fill:var(--dub)}
 .voce:not(.vista) .dice{visibility:hidden}

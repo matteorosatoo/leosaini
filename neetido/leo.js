@@ -1,4 +1,4 @@
-/* le regole comuni: riga in alto a destra, macchie al posto dei blocchi, serigrafia, e l'ingresso attraverso la pupilla.
+/* le regole comuni: macchie al posto dei blocchi, serigrafia, e l'ingresso attraverso la pupilla.
    Si carica dopo segni.js e prima degli altri script della pagina. */
 const LEO = (() => {
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, NS = 'http://www.w3.org/2000/svg';
@@ -29,12 +29,9 @@ function monta(e = document) {
 const batte = () => vivi.forEach(b => b.leo.su && b.isConnected && b.leo.fa());
 if (!calmo) setInterval(() => { if (!document.hidden) { k++; batte(); } }, 125); addEventListener('resize', batte);
 
-/* la riga in alto a destra: la prende dalla sezione che sta sotto la testata (data-riga="...") */
-const testa = document.querySelector('.testa'), riga = document.createElement('span'); riga.className = 'riga'; if (testa) testa.append(riga);
-function scrivi() { let t = ''; document.querySelectorAll('[data-riga]').forEach(e => { const r = e.getBoundingClientRect(); if (r.top <= 40 && r.bottom > 40) t = e.dataset.riga; }); if (riga.textContent !== t) riga.textContent = t; }
 /* la serigrafia sta stampata sulla pagina: scorre insieme a lei */
 const stampa = document.createElement('div'); stampa.className = 'stampa-seri'; stampa.setAttribute('aria-hidden', 'true'); document.body.append(stampa);
-function scorre() { stampa.style.transform = `translateY(${-(scrollY % 1024)}px)`; scrivi(); } addEventListener('scroll', scorre, { passive: true }); addEventListener('resize', scrivi);
+function scorre() { stampa.style.transform = `translateY(${-(scrollY % 1024)}px)`; } addEventListener('scroll', scorre, { passive: true });
 
 /* l'ingresso: l'occhio della sezione si apre, guarda, e si entra dalla pupilla in tre scatti. un tocco o la rotella lo saltano */
 function entra(pupilla, colore) {
@@ -47,6 +44,6 @@ function entra(pupilla, colore) {
     const sc = [1, 2.1, 5.5, 26], v = Math.max(0, (t - 1.12) / .16), i = Math.min(2, Math.floor(v)), u = 1 - (1 - Math.min(1, v - i)) ** 3, z = t < 1.12 ? 1 : sc[i] * (sc[i + 1] / sc[i]) ** u;
     x.setTransform(d, 0, 0, d, 0, 0); x.globalCompositeOperation = 'source-over'; x.fillStyle = colore; x.fillRect(0, 0, W, H); SEGNI.occhio(x, W / 2, H * .53, a0 * z, { pupilla, apre: ap, guarda: g, buco: t >= 1.12, bianco: '#F5F3EE' }); })(0);
 }
-monta(); scrivi();
-return { macchia, sasso, monta, entra, scrivi, tempo: T };
+monta();
+return { macchia, sasso, monta, entra, tempo: T };
 })();

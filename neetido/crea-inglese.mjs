@@ -18,7 +18,7 @@ for (const p of PAGINE) {
   let h = readFileSync(QUI + p + '.html', 'utf8').replace(/<!--[\s\S]*?-->\n?/g, ''); const via = p === 'index' ? '' : '/' + p;
   h = h.replace(/(<(b|i)\b[^>]*\bdata-en="([^"]*)"[^>]*>)[^<]*(<\/\2>)/g, (_, a, _t, en, z) => `${a}\u0001${en}${z}`);
   h = h.replace(/>([^<]+)</g, (m, t) => t.startsWith('\u0001') ? `>${t.slice(1)}<` : `>${tr(t, p)}<`);
-  h = h.replace(/\b(content|aria-label|data-riga|alt)="([^"]*)"/g, (m, a, t) => /^(https?:|width=|website|summary)/.test(t) ? m : `${a}="${tr(t, p)}"`);
+  h = h.replace(/\b(content|aria-label|alt)="([^"]*)"/g, (m, a, t) => /^(https?:|width=|website|summary)/.test(t) ? m : `${a}="${tr(t, p)}"`);
   h = h.replace('<html lang="it">', '<html lang="en">').replace(/(<link rel="canonical" href="|<meta property="og:url" content=")[^"]*/g, `$1https://neetido.com/en${via}`);
   h = h.replace(/href="\/(dub|web|prod)"/g, 'href="/en/$1"').replace(/href="\/#/g, 'href="/en#');
   h = h.replace(/<a class="contatti lingua"[^>]*>[^<]*<\/a>/, `<a class="contatti lingua" href="${via || '/'}" hreflang="it" lang="it" aria-label="italiano">ita</a>`);
